@@ -1,0 +1,66 @@
+{
+  "routes": 18,
+  "viewports": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1366,
+      768
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      430,
+      932
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      375,
+      812
+    ],
+    [
+      360,
+      800
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      1024,
+      600
+    ]
+  ],
+  "responsive_checks": 198,
+  "axe_checks": 72,
+  "axe_violations": [],
+  "browser_errors": [],
+  "failed_http": [],
+  "scenarios": [
+    "Mobile menu, services accordion, internal navigation, nested refresh and history",
+    "Theme controls, saved override and reduced motion",
+    "Enquiry recipient, required fields, service preselection and downloadable brief",
+    "Carousel keyboard and buttons, dialog close and full case study",
+    "Animated opening, pointer reveal and both scroll effects",
+    "Real touch-event swipe without accidental project activation",
+    "Prefilled mail-app handoff to the confirmed address",
+    "Mock JSON endpoint success, failure, retained input and retry",
+    "Delayed image skeleton and successful asset decode",
+    "HTTP 404 status and home recovery"
+  ]
+}

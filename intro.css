@@ -1,0 +1,115 @@
+:root { --intro-duration: 2.58s; --intro-handoff: .72s; }
+html.intro-active { overflow: hidden; }
+body { position: relative; }
+.header, #main, .footer { position: relative; z-index: 1; }
+
+.site-intro {
+  --intro-art: url('assets/hike-logo-preloader.svg');
+  --intro-size: clamp(8.75rem, 27vmin, 16rem);
+  --intro-scale: 11;
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--opening-height, 100svh);
+  overflow: clip;
+  pointer-events: none;
+}
+.intro-active .site-intro, .intro-enabled .site-intro { display: block; }
+.intro-active .site-intro { height: max(100svh, var(--opening-height, 100svh)); }
+.site-intro::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity var(--intro-handoff) ease;
+}
+.intro-active:not(.intro-landing) .site-intro::before { opacity: 1; transition: none; }
+.intro-active:not(.intro-landing) :is(.header, #main, .footer, .skip) { visibility: hidden; opacity: 0; }
+.intro-active.intro-landing :is(.header, #main, .footer) {
+  transition: opacity var(--intro-handoff) ease;
+  opacity: 1;
+}
+.intro-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.intro-anchor {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  transform: translateX(var(--opening-drift, 0px));
+}
+.intro-track { transition: transform var(--intro-handoff) linear, opacity var(--intro-handoff) ease; }
+.intro-landing .intro-track { transform: translateX(-31vw); opacity: .09; }
+.intro-strip {
+  position: relative;
+  width: var(--intro-size);
+  aspect-ratio: 96 / 50;
+}
+.intro-letter {
+  background: var(--intro-art) center / 100% 100% no-repeat;
+}
+.intro-letter, .intro-logo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.intro-logo { width: 100%; height: auto; }
+
+/* Column boundaries in the original 96px artwork. The final slice includes the accent. */
+.intro-letter:nth-child(1) { --spread: -34vw; clip-path: inset(0 68.75% 0 0); }
+.intro-letter:nth-child(2) { --spread: -12vw; clip-path: inset(0 59.375% 0 31.25%); }
+.intro-letter:nth-child(3) { --spread: 12vw; clip-path: inset(0 33.5417% 0 40.625%); }
+.intro-letter:nth-child(4) { --spread: 34vw; clip-path: inset(0 0 0 66.4583%); }
+
+.intro-playing .intro-strip { animation: hike-intro-strip var(--intro-duration) both; }
+.intro-playing .intro-letter { animation: hike-intro-gather var(--intro-duration) both; }
+.intro-playing .intro-logo { animation: hike-intro-assemble var(--intro-duration) step-end both; }
+.intro-static .intro-logo { opacity: 1; }
+.intro-static.intro-landing .intro-strip { transform: scale(var(--intro-scale)); }
+
+@keyframes hike-intro-assemble {
+  0% { opacity: 0; }
+  64%, 100% { opacity: 1; }
+}
+
+@keyframes hike-intro-gather {
+  0%, 6% { opacity: 0; transform: translateX(var(--spread)); }
+  19% { opacity: 1; transform: translateX(var(--spread)); }
+  44% { transform: translateX(var(--spread)); animation-timing-function: cubic-bezier(.85, 0, .13, 1); }
+  64%, 100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes hike-intro-strip {
+  0%, 64% { transform: translate3d(0, 0, 0) rotate(0) scale(1); }
+  64% { animation-timing-function: cubic-bezier(.68, 0, .22, 1); }
+  75% { transform: translate3d(14vw, 3vh, 0) rotate(-31deg) scale(calc(var(--intro-scale) * .57)); }
+  85% { transform: translate3d(9vw, 0, 0) rotate(0) scale(var(--intro-scale)); animation-timing-function: linear; }
+  /* Frame the whole accent at the end of the pan, even in a short viewport. */
+  100% {
+    transform: translate3d(
+      calc(min(26vw, 50vw - var(--intro-size) * var(--intro-scale) * .03125 - 16px) - var(--intro-size) * var(--intro-scale) * .4375),
+      min(0px, calc(50svh - var(--intro-size) * var(--intro-scale) * .1875 - 20px)),
+      0
+    ) rotate(0) scale(var(--intro-scale));
+  }
+}
+
+@media (orientation: portrait) {
+  .site-intro { --intro-scale: 17; }
+  .intro-letter:nth-child(1) { --spread: -24vw; }
+  .intro-letter:nth-child(2) { --spread: -8vw; }
+  .intro-letter:nth-child(3) { --spread: 8vw; }
+  .intro-letter:nth-child(4) { --spread: 24vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-playing .intro-strip, .intro-playing .intro-letter,
+  .intro-playing .intro-logo { animation: none; }
+  .intro-playing .intro-logo { opacity: 1; }
+}
