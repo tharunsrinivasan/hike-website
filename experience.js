@@ -27,13 +27,13 @@
       color.drawImage(photo, (colorLayer.width - width) * .59, (colorLayer.height - height) * .5, width, height);
       color.globalCompositeOperation = 'multiply';
       const tint = color.createLinearGradient(0, colorLayer.height, colorLayer.width, 0);
-      tint.addColorStop(0, '#ed5427');
-      tint.addColorStop(.52, '#ff823a');
-      tint.addColorStop(1, '#ffd7a2');
+      tint.addColorStop(0, '#243e8c');
+      tint.addColorStop(.52, '#8295c1');
+      tint.addColorStop(1, '#e7bb58');
       color.fillStyle = tint;
       color.fillRect(0, 0, colorLayer.width, colorLayer.height);
       color.globalCompositeOperation = 'source-over';
-      color.fillStyle = 'rgb(255 94 36 / .13)';
+      color.fillStyle = 'rgb(231 187 88 / .13)';
       color.fillRect(0, 0, colorLayer.width, colorLayer.height);
       if (inside) scheduleReveal();
     }

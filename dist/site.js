@@ -89,7 +89,7 @@ if (projectForm) {
   const requestedService = new URLSearchParams(location.search).get('service');
   const service = projectForm.elements.service;
 
-  submit.disabled = false;
+  submit.disabled = !endpoint;
   if ([...service.options].some((option) => option.value === requestedService)) service.value = requestedService;
   if (email) {
     const address = document.querySelector('.contact-address');
@@ -98,36 +98,40 @@ if (projectForm) {
     address.hidden = false;
   }
   submit.textContent = 'Send enquiry';
-  formNote.textContent = 'We’ll review your enquiry and get back to you by email.';
-  let submissionId = crypto.randomUUID();
+  formNote.textContent = endpoint
+    ? 'We’ll review your enquiry and get back to you by email.'
+    : 'Online enquiry submission will be available once the backend is connected.';
+  if (endpoint) {
+    let submissionId = crypto.randomUUID();
 
-  projectForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (submit.disabled) return;
-    const data = Object.fromEntries([...new FormData(projectForm)].map(([key, value]) => [key, value.trim()]));
-    if (Object.values(data).some((value) => !value)) {
-      formStatus.textContent = 'Please complete each field.';
-      return;
-    }
-    submit.disabled = true;
-    projectForm.setAttribute('aria-busy', 'true');
-    formStatus.textContent = 'Sending your enquiry…';
-    try {
-      const response = await fetch(endpoint || '/api/enquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': submissionId },
-        body: JSON.stringify(data),
-        signal: AbortSignal.timeout(15000)
-      });
-      if (!response.ok) throw new Error('Delivery failed');
-      projectForm.reset();
-      submissionId = crypto.randomUUID();
-      formStatus.textContent = 'Thank you. We’ve received your enquiry and will get back to you by email.';
-    } catch {
-      formStatus.textContent = 'We couldn’t receive your enquiry. Your details are still here. Please try again.';
-    } finally {
-      projectForm.removeAttribute('aria-busy');
-      submit.disabled = false;
-    }
-  });
+    projectForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const data = Object.fromEntries([...new FormData(projectForm)].map(([key, value]) => [key, value.trim()]));
+      if (Object.values(data).some((value) => !value)) {
+        formStatus.textContent = 'Please complete each field.';
+        return;
+      }
+      submit.disabled = true;
+      projectForm.setAttribute('aria-busy', 'true');
+      formStatus.textContent = 'Sending your enquiry…';
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': submissionId },
+          body: JSON.stringify(data),
+          signal: AbortSignal.timeout(15000)
+        });
+        if (!response.ok) throw new Error('Delivery failed');
+        projectForm.reset();
+        submissionId = crypto.randomUUID();
+        formStatus.textContent = 'Thank you. We’ve received your enquiry and will get back to you by email.';
+      } catch {
+        formStatus.textContent = 'We couldn’t receive your enquiry. Your details are still here. Please try again.';
+      } finally {
+        projectForm.removeAttribute('aria-busy');
+        submit.disabled = false;
+      }
+    });
+  }
 }

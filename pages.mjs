@@ -19,7 +19,7 @@ const cases = [
     alt: 'Black-and-white alpine ridgeline', intro: 'HIKE’s own digital identity and agency website.',
     challenge: 'Explain a wide, integrated service offer clearly while giving people a sense of HIKE’s mountain-inspired identity.',
     strategy: 'Lead with the agency’s purpose, then invite visitors to explore capabilities, approach and work at their own pace.',
-    direction: 'Alpine imagery, expressive lettering and an orange accent tie the digital experience to the idea of moving forward.',
+    direction: 'Alpine imagery, expressive lettering and cobalt-and-gold accents tie the digital experience to the idea of moving forward.',
     services: ['Visual Identity Systems', 'Website Strategy', 'Website Design', 'Website Development', 'Logo Animation'], execution: 'The site connects the opening wordmark, responsive imagery, service pages and an enquiry brief in one experience.'
   }
 ];
@@ -58,12 +58,12 @@ function layout({ title, label, intro, active, body, image, service, enquirySect
   const photo = image ? '<figure class="detail-photo" data-media><img src="../assets/' + image.image +
     '" srcset="../assets/ridgeline-640.webp 640w, ../assets/ridgeline-1024.webp 1024w, ../assets/ridgeline-1536.webp 1536w" sizes="(max-width: 1480px) 100vw, 1480px" width="1536" height="1024" alt="' + escape(image.alt) + '" fetchpriority="high"></figure>' : '';
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-appearance="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(intro)}">
-  <meta name="theme-color" content="#f5f3ed">
+  <meta name="theme-color" content="#111827">
   <script src="../theme.js"></script>
   <title>${escape(title)} | HIKE Integrated Creative Agency</title>
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
@@ -80,10 +80,6 @@ function layout({ title, label, intro, active, body, image, service, enquirySect
     ${logo}<button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
     <nav class="nav" id="main-nav" aria-label="Main navigation">${linksHtml(active)}<a class="button button-outline mobile-contact" href="${contact()}">Let’s talk</a></nav>
     <div class="header-actions">
-      <details class="theme-control" hidden>
-        <summary role="button" aria-expanded="false" aria-controls="theme-options" title="Change theme"><span class="theme-icon" aria-hidden="true"></span>Theme</summary>
-        <div class="theme-options" id="theme-options" role="group" aria-label="Theme options"><button type="button" data-theme-choice="system">System</button><button type="button" data-theme-choice="light">Light</button><button type="button" data-theme-choice="dark">Dark</button></div>
-      </details>
       <a class="button button-outline desktop-contact" href="${contact()}">Let’s talk</a>
     </div>
   </div></header>

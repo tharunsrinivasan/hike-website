@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import './contact-config.js';
 
 const defaultContact = globalThis.HIKE_CONTACT;
-const { HIKE_SITE_ORIGIN = '', HIKE_INDEXABLE = 'false', HIKE_ENQUIRY_EMAIL, HIKE_ENQUIRY_ENDPOINT = '/api/enquiries' } = process.env;
+const { HIKE_SITE_ORIGIN = '', HIKE_INDEXABLE = 'false', HIKE_ENQUIRY_EMAIL, HIKE_ENQUIRY_ENDPOINT = '' } = process.env;
 const email = (HIKE_ENQUIRY_EMAIL ?? defaultContact.email).trim();
 const endpoint = HIKE_ENQUIRY_ENDPOINT.trim();
 const indexable = HIKE_INDEXABLE === 'true';

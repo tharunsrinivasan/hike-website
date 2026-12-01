@@ -153,15 +153,13 @@ def main():
             expect(page.locator("h1")).to_have_text("Digital & Web")
             report["scenarios"].append("Mobile menu, services accordion, internal navigation, nested refresh and history")
 
-            page.locator(".theme-control summary").press("Enter")
-            page.get_by_role("button", name="Dark", exact=True).click()
-            page.reload()
+            expect(page.locator(".theme-control")).to_have_count(0)
             expect(page.locator("html")).to_have_attribute("data-theme", "dark")
-            page.locator(".theme-control summary").press("Enter")
-            page.get_by_role("button", name="System", exact=True).click()
             page.emulate_media(color_scheme="light")
-            expect(page.locator("html")).to_have_attribute("data-theme", "system")
-            report["scenarios"].append("Theme controls, saved override and reduced motion")
+            page.reload()
+            expect(page.locator("html")).to_have_attribute("data-appearance", "dark")
+            expect(page.locator("html")).to_have_css("background-color", "rgb(17, 24, 39)")
+            report["scenarios"].append("Dark-only appearance and reduced motion")
 
             page.get_by_role("link", name="Start a project").click()
             enquiry = page.locator("#project-form")
@@ -169,11 +167,11 @@ def main():
             expect(enquiry.locator("select")).to_have_value("digital-web")
             assert not enquiry.evaluate("form => form.checkValidity()")
             fill(enquiry)
-            with page.expect_download() as download:
-                enquiry.get_by_role("button", name="Download brief").click()
-            assert "A launch brief." in download.value.path().read_text(encoding="utf-8")
-            expect(enquiry.get_by_role("button", name="Continue to email")).to_be_enabled()
-            report["scenarios"].append("Enquiry recipient, required fields, service preselection and downloadable brief")
+            expect(enquiry.get_by_role("button", name="Send enquiry")).to_be_disabled()
+            expect(enquiry.get_by_role("button", name="Download brief")).to_have_count(0)
+            expect(enquiry.get_by_role("button", name="Continue to email")).to_have_count(0)
+            expect(enquiry.locator(".enquiry-note")).to_contain_text("once the backend is connected")
+            report["scenarios"].append("Future enquiry form fields, service preselection and inactive submission")
 
             page.goto(address + "/#work")
             gallery = page.get_by_role("region", name="HIKE Field Notes gallery")
@@ -218,19 +216,6 @@ def main():
             expect(phone.get_by_role("dialog")).to_be_hidden()
             report["scenarios"].append("Real touch-event swipe without accidental project activation")
 
-            mail = browser.new_page(reduced_motion="reduce")
-            mail.goto(address + "/pages/contact.html?service=digital-web#contact")
-            navigation = []
-            client = mail.context.new_cdp_session(mail)
-            client.send("Page.enable")
-            client.on("Page.frameRequestedNavigation", lambda event: navigation.append(event["url"]))
-            form = mail.locator("#project-form")
-            fill(form)
-            form.get_by_role("button", name="Continue to email").click()
-            assert any(url.startswith("mailto:tharunsrinivasan.hike@gmail.com?subject=")
-                       and "A%20launch%20brief." in url for url in navigation), navigation
-            report["scenarios"].append("Prefilled mail-app handoff to the confirmed address")
-
             mock = browser.new_page(reduced_motion="reduce")
             mock.route("**/contact-config.js", lambda route: route.fulfill(content_type="application/javascript",
                        body="globalThis.HIKE_CONTACT={email:'',endpoint:'/enquiries'}"))
@@ -245,12 +230,12 @@ def main():
             form = mock.locator("#project-form")
             fill(form)
             form.get_by_role("button", name="Send enquiry").click()
-            expect(form.get_by_role("status")).to_contain_text("couldn’t be sent")
+            expect(form.get_by_role("status")).to_contain_text("couldn’t receive your enquiry")
             expect(form.get_by_label("Business or organisation")).to_have_value("Test Business")
             form.get_by_role("button", name="Send enquiry").click()
-            expect(form.get_by_role("status")).to_contain_text("was sent to HIKE")
+            expect(form.get_by_role("status")).to_contain_text("received your enquiry")
             assert requests[-1]["service"] == "digital-web"
-            report["scenarios"].append("Mock JSON endpoint success, failure, retained input and retry")
+            report["scenarios"].append("Future JSON endpoint success, failure, retained input and retry")
 
             details = browser.new_page()
             pending_images = []

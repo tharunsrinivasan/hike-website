@@ -13,7 +13,7 @@ Reviewed the content sources, generated HTML, theme and motion styles, JavaScrip
 - Kept the dependency-free stack, HIKE’s masthead and official positioning, the six divisions, and the existing page structure.
 - Updated the portfolio in line with the launch content decision. It presents HIKE’s own site and three views of that in-house project. The two concept routes and their images are excluded from the static release.
 - Used the same vector wordmark in the header, footer, hero and preloader. The navigation and favicon use the existing project mountain mark.
-- Connected the enquiry form to the confirmed email address through an email-app handoff, retained the brief download, and added visible address and input guidance.
+- Kept the enquiry form ready for a future backend endpoint, removed the brief-download and email-app flows, and retained the visible contact address and input guidance.
 - Added a true 404 page and a clean build that removes stale output. The production package contains five public graphics, including three responsive WebP sizes.
 
 ## 3. Animation implementation

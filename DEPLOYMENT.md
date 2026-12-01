@@ -1,6 +1,6 @@
 # HIKE deployment guide
 
-The enquiry flow now uses the Python server and persistent admin inbox described in [ENQUIRIES.md](ENQUIRIES.md). Use that deployment path for the current website. The static hosting instructions below cover the visual build. The earlier email-app handoff described below has been retired.
+The current website is a static preview. Its enquiry form is visible, but submission stays disabled until a backend endpoint is configured. See [ENQUIRIES.md](ENQUIRIES.md) for the future integration contract.
 
 HIKE builds to static HTML, CSS, JavaScript and local assets. The current package is a preview release with search indexing disabled. It can be tested on a host before a public domain has been chosen.
 
@@ -16,7 +16,7 @@ HIKE builds to static HTML, CSS, JavaScript and local assets. The current packag
 | `HIKE_SITE_ORIGIN` | The final HTTPS origin. Leave blank until you know your domain. |
 | `HIKE_INDEXABLE` | Keep `false` for a preview. Set `true` when the HTTPS domain is ready for indexing. |
 | `HIKE_ENQUIRY_EMAIL` | Public enquiry address. The current default is `tharunsrinivasan.hike@gmail.com`. |
-| `HIKE_ENQUIRY_ENDPOINT` | Optional same-origin path or public HTTPS endpoint for direct delivery. Leave blank for email-app handoff. |
+| `HIKE_ENQUIRY_ENDPOINT` | Future same-origin path or public HTTPS endpoint. Leave blank to keep form submission inactive. |
 
 ## Choose a host
 
@@ -38,11 +38,11 @@ For another static server, upload the contents of `dist/` to the document root. 
 
 ## Enquiries and direct delivery
 
-The current form prepares a message addressed to HIKE and opens the visitor’s mail app. The visitor sends it from that app. They can also download their brief or use the visible address directly. No mail service or database is required for this mode.
+The current form does not download a brief, open a prepared email or submit data. The **Send enquiry** button remains disabled while `HIKE_ENQUIRY_ENDPOINT` is blank.
 
 For automatic delivery, first provision a server-side endpoint. Accept JSON over HTTPS with `name`, `email`, `business`, `service`, `serviceName` and `project`. Validate lengths, email and service on the server, limit request size, apply rate limiting and spam controls, and define retention before collecting submissions. Send mail using a verified sender and use the visitor’s address as reply-to. Return 2xx after accepting the enquiry for delivery. Keep mail credentials in server-side environment settings. A cross-origin endpoint must allow the final HIKE origin and support preflight for JSON POST. The build allows only the configured origin in the site’s connection policy.
 
-Update `HIKE_ENQUIRY_ENDPOINT` and the public recipient at build time where applicable. Test an accepted submission, a rejected submission and actual receipt at the configured mailbox on the deployed domain.
+Set `HIKE_ENQUIRY_ENDPOINT` when the backend is ready. Test an accepted submission, a rejected submission, database persistence and actual receipt at the configured mailbox on the deployed domain.
 
 ## Review before public launch
 

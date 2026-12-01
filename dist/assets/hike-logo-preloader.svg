@@ -1,14 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 50" width="96" height="50">
   <title>HIKE wordmark, traced from the supplied artwork</title>
-  <style>
-    .wordmark { fill: #171813; }
-    @media (prefers-color-scheme: dark) { .wordmark { fill: #f5f3ed; } }
-  </style>
+  <style>.wordmark { fill: #F2F5FC; }</style>
   <g class="wordmark">
     <path d="M5 11h6.9v13h10.8V11h6.7v32h-6.7V30H11.9v13H5Z"/>
     <path d="M30.8 11h6.6v32h-6.6Z"/>
     <path d="M39.2 11h6.4v15.4L55.6 11h7.7l-10 13.6L63.8 43h-6.3l-8-13.6-3.9 6V43h-6.4Z"/>
     <path d="M63.8 11h22.1v6H70.3v7h13v6h-13v7h15.6v6H63.8Z"/>
   </g>
-  <path fill="#f54a24" d="M87 37h6v6h-6Z"/>
+  <circle cx="90" cy="40" r="3" fill="#E7BB58"/>
 </svg>
