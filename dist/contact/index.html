@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-appearance="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tell HIKE what your business needs. Choose from six creative divisions and start a project enquiry.">
+  <meta name="theme-color" content="#111827">
+  <script src="../theme.js"></script>
+  <title>Contact HIKE | Start a Project Enquiry</title>
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../home.css">
+  <script src="../contact-config.js" defer></script>
+  <script src="../site.js" defer></script>
+  <script src="../motion.js" defer></script>
+  <meta name="robots" content="noindex,follow">
+</head>
+<body class="home-page contact-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header" id="top"><div class="shell header-inner">
+    <a class="logo" href="/" aria-label="HIKE home"><img src="../assets/mark.svg" alt="" width="40" height="40"><img class="logo-wordmark" src="../assets/hike-logo-preloader.svg" alt="" width="96" height="50"></a>
+    <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+    <nav class="nav" id="main-nav" aria-label="Main navigation">
+      <a href="/?section=services">Services</a><a href="/?section=work">Work</a><a href="/?section=about">About</a><a href="/?section=approach">Approach</a><a href="/?section=insights">Insights</a>
+      <a class="button button-outline mobile-contact" href="/contact/" aria-current="page">Let’s talk</a>
+    </nav>
+    <div class="header-actions"><a class="button button-outline desktop-contact" href="/contact/" aria-current="page">Let’s talk <span class="cta-arrow" aria-hidden="true">↗</span></a></div>
+  </div></header>
+  <main id="main"><section class="section contact" id="contact" aria-labelledby="contact-heading">
+      <div class="shell contact-grid">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="dash"></span> Project enquiries</p>
+          <h2 id="contact-heading" data-reveal>What’s your<br>next step?</h2>
+          <p>Tell us where you are, what you’re working on and what you’d like to achieve.</p>
+          <a class="text-link contact-address" href="mailto:tharunsrinivasan.hike@gmail.com">tharunsrinivasan.hike@gmail.com</a>
+        </div>
+        <form id="project-form" method="post">
+          <input type="hidden" name="service" value="">
+          <div class="contact-step" id="contact-step-services">
+            <p class="contact-prompt">What do you need help with?</p>
+            <p class="form-note">Choose all divisions that fit your project.</p>
+            <fieldset class="service-choices" aria-describedby="service-error">
+              <legend class="visually-hidden">Choose one or more HIKE divisions</legend>
+              <label class="service-choice"><input type="checkbox" name="service-choice" value="branding-strategy"><span class="choice-mark" aria-hidden="true">↗</span><span class="choice-copy"><strong>Branding &amp; Strategy</strong><small>Build a clear, distinctive brand.</small></span></label>
+              <label class="service-choice"><input type="checkbox" name="service-choice" value="creative-design"><span class="choice-mark" aria-hidden="true">✳</span><span class="choice-copy"><strong>Creative &amp; Design</strong><small>Make ideas visible and memorable.</small></span></label>
+              <label class="service-choice"><input type="checkbox" name="service-choice" value="digital-web"><span class="choice-mark" aria-hidden="true">⌘</span><span class="choice-copy"><strong>Digital &amp; Web</strong><small>Design and build digital experiences.</small></span></label>
+              <label class="service-choice"><input type="checkbox" name="service-choice" value="marketing-growth"><span class="choice-mark" aria-hidden="true">⌁</span><span class="choice-copy"><strong>Marketing &amp; Growth</strong><small>Reach the right audience.</small></span></label>
+              <label class="service-choice"><input type="checkbox" name="service-choice" value="social-content"><span class="choice-mark" aria-hidden="true">◎</span><span class="choice-copy"><strong>Social Media &amp; Content</strong><small>Tell your story consistently.</small></span></label>
+              <label class="service-choice"><input type="checkbox" name="service-choice" value="advertising-experiences"><span class="choice-mark" aria-hidden="true">✧</span><span class="choice-copy"><strong>Advertising &amp; Brand Experiences</strong><small>Bring campaigns to life.</small></span></label>
+            </fieldset>
+            <p class="form-note service-error" id="service-error" role="status"></p>
+            <div class="contact-step-actions"><span class="step-count">01 <span>/ 02</span></span><button class="button button-dark" type="button" id="contact-continue">Continue <span aria-hidden="true">→</span></button></div>
+          </div>
+          <div class="contact-step" id="contact-step-details" hidden>
+            <p class="contact-prompt">Tell us a little about your project.</p>
+            <div class="field-row"><label>Your name<input name="name" autocomplete="name" maxlength="100"></label><label>Business or organisation<input name="business" autocomplete="organization" maxlength="150"></label></div>
+            <label>What are you hoping to make happen?<textarea name="project" rows="4" required maxlength="1000" aria-describedby="project-length"></textarea></label>
+            <p class="form-note" id="project-length">A few sentences is enough to get started.</p>
+            <fieldset class="contact-methods">
+            <legend>How would you like to continue?</legend>
+            <div class="contact-actions"><button class="button button-dark" type="button" id="whatsapp-action">Continue on WhatsApp</button><button class="button button-outline" type="button" id="email-action">Send by email</button></div>
+            </fieldset>
+          <a class="text-link prepared-email-link" id="prepared-email-link" href="mailto:tharunsrinivasan.hike@gmail.com" target="_blank" rel="noopener noreferrer" hidden>Open prepared email</a>
+            <div class="email-details" id="email-details" hidden>
+            <p class="contact-prompt">Where can we reach you?</p>
+            <div class="field-row"><label>Email<input name="email" type="email" autocomplete="email" maxlength="254"></label><label>Phone number<input name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9() .-]{7,24}" maxlength="24" title="Enter a phone number with country code; +, spaces and hyphens are allowed."></label></div>
+            <button class="button button-dark" type="submit" disabled>Send enquiry</button>
+            <button class="text-link contact-back" id="email-back" type="button">Back to contact options</button>
+            </div>
+          <a class="button button-outline whatsapp-link" id="whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open WhatsApp</a>
+            <p class="form-note enquiry-note">Choose WhatsApp or prepare an email with your answers. Review your message before sending.</p>
+            <p id="form-status" role="status"></p>
+            <div class="contact-step-actions"><button class="text-link contact-back" id="contact-back" type="button">← Change divisions</button><span class="step-count">02 <span>/ 02</span></span></div>
+          </div>
+          <noscript><p>Enable JavaScript to prepare your enquiry, or <a class="text-link" href="mailto:tharunsrinivasan.hike@gmail.com">email HIKE</a>.</p></noscript>
+        </form>
+      </div>
+    </section></main>
+  <footer class="footer"><div class="shell footer-inner">
+    <div><a class="logo" href="/" aria-label="HIKE home"><img src="../assets/mark.svg" alt="" width="27" height="27"><img class="logo-wordmark" src="../assets/hike-logo-preloader.svg" alt="" width="96" height="50"></a><p>Integrated Creative Agency</p></div>
+    <nav class="footer-nav" aria-label="Footer navigation"><a href="/?section=about">About</a><a href="/?section=services">Services</a><a href="/?section=approach">Approach</a><a href="/?section=work">Work</a><a href="/?section=industries">Industries</a><a href="/?section=insights">Insights</a><a href="/contact/" aria-current="page">Contact</a></nav>
+    <a class="text-link" href="#top">Back to top</a>
+  </div></footer>
+</body>
+</html>

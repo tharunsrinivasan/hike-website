@@ -4,8 +4,16 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Strict-Transport-Security: max-age=86400
+  Strict-Transport-Security: max-age=31536000
   X-Robots-Tag: noindex
 
 /assets/*
   Cache-Control: public, max-age=86400
+
+/admin*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/api/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

@@ -2,6 +2,14 @@ const login = document.querySelector('#login');
 const inbox = document.querySelector('#inbox');
 const status = document.querySelector('#admin-status');
 const list = document.querySelector('#enquiries');
+const serviceLabels = {
+  'branding-strategy': 'Branding & Strategy',
+  'creative-design': 'Creative & Design',
+  'digital-web': 'Digital & Web',
+  'marketing-growth': 'Marketing & Growth',
+  'social-content': 'Social Media & Content',
+  'advertising-experiences': 'Advertising & Brand Experiences'
+};
 
 async function refresh() {
   try {
@@ -25,7 +33,8 @@ async function refresh() {
       const title = document.createElement('h2');
       title.textContent = enquiry.business;
       const body = document.createElement('div');
-      for (const text of [enquiry.created + ' UTC', enquiry.name, enquiry.email, enquiry.service,
+      const services = enquiry.service.split(',').map((service) => serviceLabels[service] || service).join(', ');
+      for (const text of [enquiry.created + ' UTC', enquiry.name, enquiry.email, enquiry.phone, enquiry.business, services,
         enquiry.project, 'Company email: ' + (enquiry.notification === 'sent' ? 'Sent' : 'Pending')]) {
         const p = document.createElement('p');
         p.textContent = text;

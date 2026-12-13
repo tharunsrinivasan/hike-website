@@ -1,4 +1,5 @@
 globalThis.HIKE_CONTACT = {
   email: 'tharunsrinivasan.hike@gmail.com',
-  endpoint: ''
+  endpoint: '',
+  whatsapp: '919488328099'
 };

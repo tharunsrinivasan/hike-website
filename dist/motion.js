@@ -3,7 +3,7 @@
 
   document.querySelectorAll('[data-media]').forEach((media) => {
     const image = media.querySelector('img');
-    if (image.complete) return;
+    if (!image || image.complete) return;
     media.classList.add('media-pending');
     const finish = () => media.classList.remove('media-pending');
     image.addEventListener('load', finish, { once: true });

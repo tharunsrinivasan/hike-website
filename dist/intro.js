@@ -7,11 +7,15 @@
 
   document.addEventListener('DOMContentLoaded', async () => {
     const intro = document.querySelector('#site-intro');
-    const strip = intro.querySelector('.intro-strip');
-    const track = intro.querySelector('.intro-track');
-    const loadingStatus = intro.querySelector('.intro-status');
+    const strip = intro?.querySelector('.intro-strip');
+    const track = intro?.querySelector('.intro-track');
+    const loadingStatus = intro?.querySelector('.intro-status');
     const hero = document.querySelector('.hero');
     const header = document.querySelector('.header');
+    if (!intro || !strip || !track || !hero || !header) {
+      root.classList.remove('intro-active');
+      return;
+    }
     const page = document.querySelectorAll('.header, #main, .footer, .skip');
     let driftFrame = 0;
 
@@ -49,7 +53,7 @@
         [...document.querySelectorAll('.intro-logo, .hero-photo')].map((image) => image.decode?.())
       );
       let timer;
-      const deadline = new Promise((resolve) => { timer = window.setTimeout(resolve, 1600); });
+      const deadline = new Promise((resolve) => { timer = window.setTimeout(resolve, 800); });
       await Promise.all([Promise.race([imagesReady, deadline]), waitForMotion(strip)]);
       window.clearTimeout(timer);
       if (reducedMotion.matches) {

@@ -2,7 +2,16 @@
 
 The enquiry implementation has since changed to server-side submission and a password-protected admin inbox. See [ENQUIRIES.md](ENQUIRIES.md) for the current setup and verification. SMTP configuration was deferred by the owner. The email-handoff tests and behavior documented in this earlier audit describe the previous release.
 
-The static preview is built and tested locally. Hosting, DNS and public launch remain deferred. The enquiry experience uses the confirmed Gmail address through a prefilled email handoff.
+## Current release status — 9 December 2026
+
+The previous sections describe an earlier release and its local QA. The current `dist/` package was regenerated from the present source for `https://hike.company` using `.env.example`.
+
+- The package now includes production canonical URLs, Open Graph and Twitter metadata, Organization/WebSite/WebPage structured data, Service structured data on the six division pages, a sitemap and crawler rules.
+- Work and Insights now have shareable index pages, a self-initiated HIKE case study, and three full articles. Homepage cards retain their preview dialog while linking to the complete page; direct URLs work without JavaScript.
+- The static enquiry flow now prepares email or WhatsApp messages without posting to a missing API. Direct online submission is enabled only after a compatible endpoint is configured.
+- The animated opening is shorter and plays once per browser session.
+- The homepage, generated services page, case study, and article were visually reviewed locally. The build completed; the stored automated QA and Lighthouse reports were not rerun for this release.
+- This package has not been published to the live domain. The live domain must be rebuilt or updated from `dist/` before these changes affect visitors.
 
 ## 1. Website audit
 

@@ -82,8 +82,9 @@ def check_links(routes):
 
 
 def fill(form):
-    for label, text in (("Your name", "Test Visitor"), ("Email", "visitor@example.test"),
-                        ("Business or organisation", "Test Business"), ("Tell us about your project", "A launch brief.")):
+    for label, text in (("Your name", "Test Visitor"), ("Business or organisation", "Test Business"),
+                        ("Email", "visitor@example.test"), ("Phone number", "+919876543210"),
+                        ("Tell us about your project", "A launch brief.")):
         form.get_by_label(label).fill(text)
 
 def wait_until(page, expression, timeout=5):
@@ -166,12 +167,12 @@ def main():
             assert page.locator(".contact-address").get_attribute("href") == "mailto:tharunsrinivasan.hike@gmail.com"
             expect(enquiry.locator("select")).to_have_value("digital-web")
             assert not enquiry.evaluate("form => form.checkValidity()")
+            enquiry.get_by_role("button", name="Send by email").click()
             fill(enquiry)
-            expect(enquiry.get_by_role("button", name="Send enquiry")).to_be_disabled()
+            expect(enquiry.get_by_role("button", name="Send enquiry")).to_be_enabled()
             expect(enquiry.get_by_role("button", name="Download brief")).to_have_count(0)
-            expect(enquiry.get_by_role("button", name="Continue to email")).to_have_count(0)
-            expect(enquiry.locator(".enquiry-note")).to_contain_text("once the backend is connected")
-            report["scenarios"].append("Future enquiry form fields, service preselection and inactive submission")
+            expect(enquiry.locator(".enquiry-note")).to_contain_text("WhatsApp opens")
+            report["scenarios"].append("Interactive enquiry questions and WhatsApp/email options")
 
             page.goto(address + "/#work")
             gallery = page.get_by_role("region", name="HIKE Field Notes gallery")
@@ -218,23 +219,26 @@ def main():
 
             mock = browser.new_page(reduced_motion="reduce")
             mock.route("**/contact-config.js", lambda route: route.fulfill(content_type="application/javascript",
-                       body="globalThis.HIKE_CONTACT={email:'',endpoint:'/enquiries'}"))
+                       body="globalThis.HIKE_CONTACT={email:'',endpoint:'/enquiries',whatsapp:''}"))
             requests = []
 
             def capture(route):
                 requests.append(route.request.post_data_json)
-                route.fulfill(status=500 if len(requests) == 1 else 204)
+                route.fulfill(status=500 if len(requests) == 1 else 201,
+                              content_type="application/json", body='{"received":true,"emailConfigured":true}')
 
             mock.route("**/enquiries", capture)
             mock.goto(address + "/pages/contact.html?service=digital-web#contact")
             form = mock.locator("#project-form")
+            form.get_by_role("button", name="Send by email").click()
             fill(form)
             form.get_by_role("button", name="Send enquiry").click()
-            expect(form.get_by_role("status")).to_contain_text("couldn’t receive your enquiry")
+            expect(form.get_by_role("status")).to_contain_text("couldn’t send your enquiry")
             expect(form.get_by_label("Business or organisation")).to_have_value("Test Business")
             form.get_by_role("button", name="Send enquiry").click()
-            expect(form.get_by_role("status")).to_contain_text("received your enquiry")
+            expect(form.get_by_role("status")).to_contain_text("Your enquiry is with HIKE")
             assert requests[-1]["service"] == "digital-web"
+            assert requests[-1]["phone"] == "+919876543210"
             report["scenarios"].append("Future JSON endpoint success, failure, retained input and retry")
 
             details = browser.new_page()

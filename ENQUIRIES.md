@@ -1,15 +1,20 @@
 # HIKE website enquiries
 
-The website currently shows the enquiry form and its **Send enquiry** button, but submission is inactive while no backend endpoint is configured. The browser does not download a brief, open a prepared email, transmit the form, or store its contents.
+The contact flow asks for a name, business, service and short project brief, then offers two ways to continue.
 
-The button is enabled automatically when `HIKE_ENQUIRY_ENDPOINT` is set during the production build. The browser then sends a JSON `POST` request containing `name`, `email`, `business`, `service` and `project`. It also supplies an idempotency key so the future backend can prevent duplicate submissions.
+- **WhatsApp:** opens a `wa.me` chat with HIKE and a prepared message containing the answers. The visitor reviews it and taps Send in WhatsApp. This is click-to-chat; it does not send messages through Meta's Cloud API.
+- **Email on a static deployment:** opens the visitor's mail app with the project details prepared. Nothing is sent until the visitor reviews and sends the message.
+- **Email with the bundled API:** when `HIKE_ENQUIRY_ENDPOINT=/api/enquiries` and `server.py` is deployed on the same origin, the form asks for an email address and phone number, then posts the enquiry. The server validates and stores it in the private SQLite inbox and sends a notification through SMTP when configured.
 
-## Backend connection later
+The endpoint is blank by default so a static deployment does not send submissions to a missing API. Set `HIKE_ENQUIRY_ENDPOINT=/api/enquiries` only when `server.py` or a compatible API is deployed at that path. Keep email and SMTP credentials on the server, never in `contact-config.js`, browser JavaScript, Git or public build files.
 
-The future backend should validate every field, limit request size, apply rate limiting and spam protection, and store the enquiry in its database before returning a successful response. After persistence succeeds, it can trigger an internal email notification to HIKE using a server-side mail provider. The visitor’s address should be used as the reply-to address.
+## Configuration
 
-Keep database and mail credentials on the server. Never put them in `contact-config.js`, browser JavaScript, Git or public build files.
+- `HIKE_WHATSAPP_NUMBER`: public WhatsApp number in international format, digits only. The current default is India's `919488328099`.
+- `HIKE_ENQUIRY_EMAIL`: destination inbox. Defaults to `tharunsrinivasan.hike@gmail.com`.
+- `HIKE_ENQUIRY_ENDPOINT`: optional same-origin or HTTPS API endpoint. Leave blank for static hosting.
+- `HIKE_SMTP_HOST`, `HIKE_SMTP_PORT`, `HIKE_SMTP_USER`, `HIKE_SMTP_PASSWORD` and `HIKE_SMTP_FROM`: server-only SMTP settings. Use a verified sender address. Port 465 uses implicit TLS; other ports use STARTTLS.
 
-Configure the final endpoint with `HIKE_ENQUIRY_ENDPOINT`, rebuild the site, and test accepted, rejected and duplicate submissions. Confirm both database persistence and actual mailbox delivery before enabling the form publicly.
+The API accepts `name`, `email`, `phone`, `business`, `service` and `project`. It limits input lengths, validates the address, service and phone number, rate-limits submissions, and accepts an idempotency key. The admin inbox is available at `/admin`; configure `HIKE_ADMIN_PASSWORD` before exposing it publicly. Submissions are retained in the server's `.hike-data/enquiries.sqlite3` database.
 
-The bundled `server.py` remains available as development reference code. It is not connected by the default website build.
+Configure SMTP before promising email notifications. Without SMTP, API submissions remain available in the admin inbox and the site reports that email notifications are not configured.

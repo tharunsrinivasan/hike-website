@@ -2,11 +2,11 @@
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(any-pointer: fine)');
   const hero = document.querySelector('.hero-image');
-  const photo = hero.querySelector('.hero-photo');
-  const reveal = hero.querySelector('canvas');
-  const brush = reveal.getContext('2d');
+  const photo = hero?.querySelector('.hero-photo');
+  const reveal = hero?.querySelector('canvas');
+  const brush = reveal?.getContext('2d');
 
-  if (brush) {
+  if (hero && photo && reveal && brush) {
     const colorLayer = document.createElement('canvas');
     const color = colorLayer.getContext('2d');
     const droplets = Array.from({ length: 6 }, () => ({ x: 0, y: 0 }));
@@ -80,6 +80,7 @@
     }
 
     photo.addEventListener('load', paintColorLayer);
+    if (photo.complete && photo.naturalWidth) paintColorLayer();
     new ResizeObserver(paintColorLayer).observe(hero);
     hero.addEventListener('pointermove', (event) => {
       if (event.pointerType === 'touch' || !finePointer.matches || motion.matches || !photo.naturalWidth) return;
@@ -102,9 +103,10 @@
   }
 
   const flight = document.querySelector('.flythrough');
-  const windowFrame = flight.querySelector('.fly-sticky');
-  const camera = flight.querySelector('.fly-camera');
-  const planes = [...flight.querySelectorAll('.fly-plane')];
+  const windowFrame = flight?.querySelector('.fly-sticky');
+  const camera = flight?.querySelector('.fly-camera');
+  const planes = flight ? [...flight.querySelectorAll('.fly-plane')] : [];
+  if (hero && flight && windowFrame && camera && planes.length) {
   let flightFrame = 0;
   let lastProgress = -1;
   let lastHeroRise = 0;
@@ -162,12 +164,14 @@
   window.addEventListener('scroll', scheduleFlight, { passive: true });
   window.addEventListener('resize', scheduleFlight);
   motion.addEventListener('change', useMotionPreference);
+  }
 
   const carousel = document.querySelector('.cylinder');
-  const ring = carousel.querySelector('.cylinder-ring');
-  const cards = [...ring.querySelectorAll('.cylinder-card')];
-  const viewport = carousel.querySelector('.cylinder-viewport');
-  const position = carousel.querySelector('.cylinder-position');
+  const ring = carousel?.querySelector('.cylinder-ring');
+  const cards = ring ? [...ring.querySelectorAll('.cylinder-card')] : [];
+  const viewport = carousel?.querySelector('.cylinder-viewport');
+  const position = carousel?.querySelector('.cylinder-position');
+  if (carousel && ring && viewport && position && cards.length) {
   const step = 360 / cards.length;
   let turn = 0;
   let swipe;
@@ -178,7 +182,9 @@
     panel.className = 'cylinder-panel';
     panel.setAttribute('aria-hidden', 'true');
     panel.style.setProperty('--card-angle', (index + .5) * step + 'deg');
-    panel.append(cards[(index + 1) % cards.length].querySelector('img').cloneNode());
+    const cloned = cards[(index + 1) % cards.length].querySelector('img').cloneNode();
+    cloned.loading = 'eager';
+    panel.append(cloned);
     ring.append(panel);
   });
 
@@ -218,4 +224,5 @@
   rotate(0);
   carousel.hidden = false;
   carousel.previousElementSibling.hidden = true;
+  }
 })();

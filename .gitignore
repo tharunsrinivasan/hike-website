@@ -1,0 +1,7 @@
+.hike-data/
+__pycache__/
+*.py[cod]
+.dist-stage-*/
+.env
+.env.*
+!.env.example
