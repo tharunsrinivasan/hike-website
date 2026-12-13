@@ -353,6 +353,82 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
   .discipline-inner span { font-size: .77rem; }
   .discipline-inner i { font-size: .59rem; }
 }
+
+/* Small-screen refinements: easier scanning, larger tap targets, and no clipped content. */
+@media (max-width: 680px) {
+  .shell { width: min(100% - 32px, 1480px); }
+  .section { padding-block: clamp(48px, 12vw, 72px); }
+  .header-inner { min-height: 64px; padding-block: 9px; column-gap: 10px; }
+  .header-inner > .logo { min-width: 0; }
+  .home-page .header .logo > img:first-child { width: 34px; height: 34px; }
+  .home-page .header .logo .logo-wordmark { width: 78px; }
+  .menu-toggle { min-height: 44px; padding-inline: 12px; }
+  .nav { align-items: stretch; gap: 4px 12px; padding: 8px 0 4px; }
+  .nav > a:not(.button), .nav-dropdown > summary { display: inline-flex; min-height: 44px; align-items: center; padding-block: 8px; }
+  .nav-dropdown > summary { padding-right: 22px; }
+  .nav-submenu { gap: 2px; padding: 8px; }
+  .nav-submenu a { min-height: 44px; display: flex; align-items: center; }
+  .hero { gap: 16px; padding-block: 18px 34px; }
+  .hero-copy { gap: 16px; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 3.5rem); line-height: .98; letter-spacing: -.07em; }
+  .hero .intro { font-size: 1.05rem; line-height: 1.5; }
+  .hero .actions { gap: 12px 18px; }
+  .button { min-height: 48px; }
+  .discipline-inner { gap: 8px; }
+  .discipline-inner span { min-width: 0; }
+  .service-list details { padding-block: 17px; }
+  .services summary { gap: 9px; font-size: clamp(1.15rem, 5vw, 1.55rem); }
+  .service-panel { margin-inline-start: 0; padding: 0 28px 0 2.2rem; }
+  .contact form, .contact-step { gap: 16px; }
+  .contact :is(input, select, textarea) { min-height: 48px; font-size: 16px; }
+  .contact textarea { min-height: 120px; }
+  .contact-actions { width: 100%; }
+  .contact-actions .button { min-height: 48px; }
+  .footer-inner { align-items: flex-start; gap: 18px; padding-block: 24px; }
+  .footer-nav { gap: 4px 14px; }
+  .footer-nav a { display: inline-flex; min-height: 40px; align-items: center; }
+  .social-link, .footer-inner > .text-link { min-height: 44px; align-items: center; }
+  .detail-hero { padding-block: 42px 28px; }
+  .detail-hero h1, .article-page .detail-hero h1, .case-study-page .detail-hero h1 {
+    max-width: 100%;
+    font-size: clamp(2.45rem, 11vw, 4rem);
+    line-height: .98;
+    overflow-wrap: break-word;
+  }
+  .detail-block { gap: 10px; padding-block: 20px; }
+  .detail-block h2 { font-size: clamp(1.45rem, 7vw, 2rem); }
+  .detail-block p, .detail-block ul { font-size: 1rem; line-height: 1.65; }
+  .capability-card summary { min-height: 68px; }
+  .capability-panel { padding-bottom: 16px; }
+  .answer-list summary { min-height: 60px; display: flex; align-items: center; padding-block: 14px; }
+  .editorial-index a { padding-block: 18px; }
+  .detail-cta > div { align-items: flex-start; }
+  .detail-cta .button { width: 100%; }
+  dialog.story-wide { width: calc(100% - 20px); max-height: calc(100% - 20px); }
+}
+@media (max-width: 430px) {
+  .discipline-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; padding-block: 8px; }
+  .discipline-inner span { padding-block: 10px; border-bottom: 1px solid var(--line); font-size: .9rem; }
+  .discipline-inner i { display: none; }
+  .field-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .contact-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .contact-actions .button { width: 100%; }
+  .contact-step-actions .button { padding-inline: 14px; }
+  .project-meta { align-items: flex-start; }
+  .project-meta strong, .article-link strong { font-size: clamp(1.2rem, 6vw, 1.6rem); }
+  .hero-image figcaption { letter-spacing: .025em; }
+}
+@media (max-width: 360px) {
+  .shell { width: calc(100% - 28px); }
+  .header-actions .button { padding-inline: 9px; font-size: .82rem; }
+  .header-inner { column-gap: 7px; }
+  .home-page .header .logo .logo-wordmark { width: 68px; }
+  .hero h1 { font-size: clamp(1.8rem, 8.8vw, 2.2rem); }
+  .hero-kicker .eyebrow { font-size: .68rem; }
+  .hero-jump { font-size: .75rem; }
+  .contact-step-actions { flex-wrap: wrap; }
+  .contact-step-actions .button { min-width: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .summit.in-view > img, dialog[open], dialog[open]::backdrop,
   .media-pending::before, .intro-landing.intro-playing .hero :is(h1 b, .hero-image, .hero-mark img, .hero-message) { animation: none; }

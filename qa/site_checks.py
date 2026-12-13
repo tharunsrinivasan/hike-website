@@ -256,7 +256,7 @@ def main():
             response = error.goto(address + "/pages/nonexistent-test-page")
             assert response.status == 404
             error.get_by_role("link", name="Back to HIKE").click()
-            expect(error.locator("h1")).to_contain_text("Building Brands")
+            expect(error.locator("h1")).to_contain_text("Big ideas")
             report["scenarios"].append("HTTP 404 status and home recovery")
     finally:
         server.shutdown()
