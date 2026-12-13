@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import './contact-config.js';
 import { divisions } from './divisions.ts';
+import { instagramUrl } from './seo-content.ts';
 
 interface ContactConfig {
   email: string;
@@ -56,7 +57,7 @@ export async function writeRelease(directory: string): Promise<void> {
     .map((entry) => entry.name + '/index.html')
     .sort();
   const routes = ['index.html', ...subpages];
-  const canonical = (path: string): string => new URL(path === 'index.html' ? '/' : '/' + path.replace(/\/index\.html$/, ''), origin!).href;
+  const canonical = (path: string): string => new URL(path === 'index.html' ? '/' : '/' + path.replace(/\/index\.html$/, '') + '/', origin!).href;
 
   for (const path of [...routes, '404.html']) {
     const file = join(directory, path);
@@ -69,8 +70,11 @@ export async function writeRelease(directory: string): Promise<void> {
       const title = html.match(/<title>([^<]+)<\/title>/)![1]!.replace(/&amp;/g, '&').replace(/&#39;/g, "'");
       const description = html.match(/<meta name="description" content="([^"]+)">/)![1]!
         .replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+      const heading = (html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? title)
+        .replace(/<br\s*\/?\s*>/gi, ' ').replace(/<[^>]*>/g, '')
+        .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
       const image = new URL('/assets/ridgeline-1536.webp', origin).href;
-      const slug = path.replace(/\/index\.html$/, '');
+      const slug = path === 'index.html' ? '' : path.replace(/\/index\.html$/, '');
       const isEditorial = slug.startsWith('insight-');
       const isCaseStudy = slug === 'work-hike';
       meta.push('<link rel="canonical" href="' + escape(pageUrl) + '">',
@@ -86,17 +90,36 @@ export async function writeRelease(directory: string): Promise<void> {
       const organizationId = homeUrl + '#organization';
       const websiteId = homeUrl + '#website';
       const service = divisions.find((division) => division.id === slug);
+      const breadcrumbNames: [string, string][] = [['Home', '/']];
+      if (service) breadcrumbNames.push(['Services', '/services/']);
+      else if (slug.startsWith('insight-')) breadcrumbNames.push(['Insights', '/insights/']);
+      else if (slug === 'work-hike') breadcrumbNames.push(['Work', '/work/']);
+      if (slug) breadcrumbNames.push([heading, pageUrl]);
       const graph: Record<string, unknown>[] = [
         {
           '@type': 'Organization', '@id': organizationId, name: 'HIKE', url: homeUrl,
-          email, description: 'Integrated creative agency bringing brand strategy, design, digital, marketing, advertising and content production together.'
+          logo: new URL('/assets/mark.svg', origin).href,
+          sameAs: [instagramUrl],
+          knowsAbout: divisions.map((division) => division.title),
+          contactPoint: {
+            '@type': 'ContactPoint', contactType: 'project enquiries', email,
+            ...(whatsapp ? { telephone: '+' + whatsapp } : {}), url: new URL('/contact/', origin).href
+          },
+          description: 'Integrated creative agency bringing brand strategy, design, digital, marketing, advertising and content production together.'
         },
-        { '@type': 'WebSite', '@id': websiteId, name: 'HIKE', url: homeUrl, publisher: { '@id': organizationId } },
+        { '@type': 'WebSite', '@id': websiteId, name: 'HIKE', url: homeUrl, inLanguage: 'en-IN', publisher: { '@id': organizationId } },
         {
           '@type': 'WebPage', '@id': pageUrl + '#webpage', name: title, description, url: pageUrl,
-          isPartOf: { '@id': websiteId }, publisher: { '@id': organizationId }
+          inLanguage: 'en-IN', isPartOf: { '@id': websiteId }, publisher: { '@id': organizationId },
+          ...(slug ? { breadcrumb: { '@id': pageUrl + '#breadcrumb' } } : {})
         }
       ];
+      if (slug) graph.push({
+        '@type': 'BreadcrumbList', '@id': pageUrl + '#breadcrumb',
+        itemListElement: breadcrumbNames.map(([name, url], index) => ({
+          '@type': 'ListItem', position: index + 1, name, item: new URL(url, origin).href
+        }))
+      });
       if (service) {
         graph.push({
           '@type': 'Service', '@id': pageUrl + '#service', name: service.title,
@@ -105,7 +128,7 @@ export async function writeRelease(directory: string): Promise<void> {
       }
       if (isEditorial) {
         graph.push({
-          '@type': 'Article', headline: title, description, image: [image],
+          '@type': 'Article', headline: title, description, image: [image], author: { '@id': organizationId },
           mainEntityOfPage: { '@id': pageUrl + '#webpage' }, publisher: { '@id': organizationId }
         });
       } else if (isCaseStudy) {

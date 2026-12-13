@@ -1,0 +1,17 @@
+[build]
+base = "."
+command = "node --experimental-strip-types build.ts"
+publish = "dist"
+
+[build.environment]
+NODE_VERSION = "24"
+
+[context.production.environment]
+HIKE_SITE_ORIGIN = "https://hike.company"
+HIKE_INDEXABLE = "true"
+
+[context.deploy-preview.environment]
+HIKE_INDEXABLE = "false"
+
+[context.branch-deploy.environment]
+HIKE_INDEXABLE = "false"

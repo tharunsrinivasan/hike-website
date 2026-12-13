@@ -41,7 +41,7 @@ document.addEventListener('click', (event) => {
 const stories = {
   hike: {
     title: 'HIKE Field Notes',
-    url: '/work-hike',
+    url: '/work-hike/',
     label: 'Studio identity · In-house',
     image: 'assets/ridgeline-1024.webp',
     alt: 'A rugged alpine summit in black and white',
@@ -52,7 +52,7 @@ const stories = {
   },
   homepage: {
     title: 'What should your homepage do first?',
-    url: '/insight-homepage',
+    url: '/insight-homepage/',
     label: 'Web strategy',
     paragraphs: [
       'Start with the question a new visitor needs answered before they can take the next step. For a service business, that’s often whether you solve the kind of problem they have.',
@@ -61,7 +61,7 @@ const stories = {
   },
   identity: {
     title: 'Designing an identity your team can use',
-    url: '/insight-identity',
+    url: '/insight-identity/',
     label: 'Brand identity',
     paragraphs: [
       'Try your new identity on a few things your team makes every week. A pitch slide, an email header and a social post will show where the typography, color palette and layout rules need more guidance.',
@@ -70,7 +70,7 @@ const stories = {
   },
   launch: {
     title: 'Give your launch one clear message',
-    url: '/insight-launch',
+    url: '/insight-launch/',
     label: 'Marketing & growth',
     paragraphs: [
       'A launch gets easier to plan when the team agrees on what people should remember. Write down who it is for and what they should be able to do next.',

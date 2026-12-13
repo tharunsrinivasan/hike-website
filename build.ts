@@ -22,7 +22,7 @@ async function bundleCss(baseDir: string, sources: string[]): Promise<string> {
 }
 
 const root = await realpath(fileURLToPath(new URL('./', import.meta.url)));
-for (const name of ['index.html', 'site.js', 'homepage.ts', 'contact.ts', 'pages.ts', 'divisions.ts', 'admin.html', 'admin.js']) {
+for (const name of ['index.html', 'site.js', 'homepage.ts', 'contact.ts', 'pages.ts', 'divisions.ts', 'seo-content.ts', 'admin.html', 'admin.js']) {
   const source = new TextDecoder('utf-8', { fatal: true }).decode(await readFile(join(root, name)));
   if (/[\u00c3\u00c2\ufffd]|\u00e2[\u0080-\u00bf\u0153\u2020\u20ac]/u.test(source)) {
     throw new Error('Unexpected text encoding in ' + name + '. Save the source as UTF-8.');

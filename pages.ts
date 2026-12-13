@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { divisions, divisionTaxonomies } from './divisions.ts';
+import { instagramUrl } from './seo-content.ts';
 
 interface LayoutOptions {
   title: string;
@@ -64,7 +65,7 @@ function layout({ title, label, intro, body, service, active = '', pageKind = ''
     <div class="shell detail-content">${body}</div>
     <div class="detail-cta"><div class="shell"><p>Every Step Forward Matters.</p><a class="button button-dark" href="${contactHref(service)}">Start a project</a></div></div>
   </main>
-  <footer class="footer"><div class="shell footer-inner">${logo}<nav class="footer-nav" aria-label="Footer navigation">${linksHtml()}<a href="${contactHref()}">Contact</a></nav><a class="text-link" href="#top">Back to top</a></div></footer>
+  <footer class="footer"><div class="shell footer-inner">${logo}<nav class="footer-nav" aria-label="Footer navigation">${linksHtml()}<a href="${contactHref()}">Contact</a></nav><a class="social-link" href="${instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Follow HIKE on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="instagram-dot" cx="17.5" cy="6.5" r=".8"></circle></svg>Instagram <span aria-hidden="true">↗</span></a><a class="text-link" href="#top">Back to top</a></div></footer>
 </body>
 </html>`;
 }
@@ -179,7 +180,7 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
         section('What you can expect', paragraph(division.deliverables)) +
         section('How we work', paragraph(division.process)) +
         (division.example
-          ? section('Related work', `<p><a class="text-link" href="/work-hike">${escape(division.example[1])}</a> · In-house agency project</p>`)
+          ? section('Related work', `<p><a class="text-link" href="/work-hike/">${escape(division.example[1])}</a> · In-house agency project</p>`)
           : section('Example application', paragraph(division.application ?? ''))) +
         section('Frequently asked questions', division.faq.map(([question, answer]) => `<details class="capabilities"><summary>${escape(question)}</summary>${paragraph(answer)}</details>`).join('')) +
         '<a class="text-link" href="/services/">All six divisions</a>'
@@ -187,7 +188,7 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
     save('work', {
       title: 'Selected work from HIKE', label: 'Work', active: '/work',
       intro: 'A self-initiated project showing how HIKE’s identity, imagery and website work together.',
-      body: indexRows([['/work-hike', 'HIKE Field Notes', 'An in-house identity and website project built around a shared creative direction.']])
+      body: indexRows([['/work-hike/', 'HIKE Field Notes', 'An in-house identity and website project built around a shared creative direction.']])
     }),
     save('work-hike', {
       title: 'HIKE Field Notes: an in-house identity and website', label: 'Work / In-house project',
@@ -215,7 +216,7 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
     save('insights', {
       title: 'Ideas for the next step', label: 'Insights', active: '/insights',
       intro: 'Practical notes on brand identity, websites and marketing, written to help you make the next decision clearer.',
-      body: indexRows(guides.map(([id, page]) => ['/' + id, page.title, page.intro]))
+      body: indexRows(guides.map(([id, page]) => ['/' + id + '/', page.title, page.intro]))
     }),
     ...guides.map(([id, page]) => save(id, page))
   ]);

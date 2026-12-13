@@ -6,23 +6,31 @@ HIKE builds to static HTML, CSS, JavaScript and local assets. The production dom
 
 ## Build and preview
 
-1. Use Node.js 22 or newer. The build was verified with Node.js 24.22.3. The site has no npm dependencies or framework installation step.
-2. Run `node build.ts` from the project directory. The build regenerates the detail pages and replaces the `dist/` folder with the publishable files.
-3. For production, copy `.env.example` to `.env` and run `node --env-file=.env build.ts`. It generates canonical URLs, social sharing metadata, structured data, `robots.txt` and `sitemap.xml` for `hike.company`. Set the same public values in the host build environment if the host builds from source.
+1. Use Node.js 24. The build is dependency-free and does not require `npm install`.
+2. Run `node --experimental-strip-types build.ts` from the project directory. The build generates the detail pages and publishable files under `dist/`.
+3. For production, copy `.env.example` to `.env` and run `node --env-file=.env --experimental-strip-types build.ts`. It generates canonical URLs, social sharing metadata, structured data, `robots.txt` and `sitemap.xml` for `hike.company`.
 4. For a private local preview, use `HIKE_SITE_ORIGIN=` and `HIKE_INDEXABLE=false`. Do not publish a preview configured for indexing.
 5. Preview `index.html` directly for an offline check. For an HTTP preview, run `python server.py` (or `python -m http.server 8765 --bind 127.0.0.1 --directory dist`) and open `http://127.0.0.1:8765/` in your browser. `server.py` also provides the enquiry API, `/admin` inbox, security headers, and custom 404 responses.
 
 | Build value | Purpose |
 | --- | --- |
 | `HIKE_SITE_ORIGIN` | Final HTTPS origin. The production example uses `https://hike.company`. |
-| `HIKE_INDEXABLE` | `true` for the public domain; use `false` for private previews. |
+| `HIKE_INDEXABLE` | `true` for the public domain; use `false` for private previews. Netlify production is configured to generate the sitemap; branch and deploy previews are noindex. |
 | `HIKE_ENQUIRY_EMAIL` | Public enquiry address. The current default is `tharunsrinivasan.hike@gmail.com`. |
 | `HIKE_ENQUIRY_ENDPOINT` | Leave blank for a static host; email and WhatsApp open with a prepared message. Set `/api/enquiries` only when the same-origin server or API is deployed and available. |
 | `HIKE_WHATSAPP_NUMBER` | Public WhatsApp number with country code, digits only. Defaults to `919488328099`. |
 
+## Search and AI discovery
+
+- Production builds generate `sitemap.xml` from the published page routes and place its URL in `robots.txt`. Deploy previews remain `noindex`.
+- Each indexable page gets a canonical URL, social sharing metadata, and Organization, WebSite, WebPage and breadcrumb data. Division pages also identify their matching Service. The homepage and service pages expose readable answers in the HTML; no special AI-only markup is required.
+- The Instagram profile is linked from page footers and represented as an official Organization social profile.
+- After production deploy, verify `hike.company` in Google Search Console and Bing Webmaster Tools, submit `/sitemap.xml`, inspect a service URL, and monitor crawl/indexing reports. Search engines decide when and where pages appear.
+- Local SEO is currently deferred. Add only the owner-confirmed public address or service area consistently to the site and any eligible business listings; do not publish placeholder location details.
+
 ## Choose a host
 
-**Netlify** is a straightforward choice for the static package. Upload the extracted `dist/` folder for a manual release. For a Git-based build, use `node build.ts` as the build command and `dist` as the publish directory. The generated `_headers` file carries the security and cache rules. [Netlify custom headers](https://docs.netlify.com/manage/routing/headers/)
+**Netlify** is configured in `netlify.toml`: repository root base, Node 24, `node --experimental-strip-types build.ts` build command, and `dist` publish directory. Production builds use `https://hike.company` and generate an indexable sitemap; deploy previews stay noindex. No Netlify Function is required for the static email/WhatsApp contact flow. The generated `_headers` file carries security and cache rules. [Netlify build configuration](https://docs.netlify.com/build/configure-builds/overview/) · [Netlify custom headers](https://docs.netlify.com/manage/routing/headers/)
 
 **Cloudflare Pages** can serve the same `dist/` directory via Direct Upload or a Git-based project with `node build.ts` as the build command. It reads the generated `_headers` on static responses. The packaged `404.html` provides a missing-page experience. [Cloudflare Pages headers](https://developers.cloudflare.com/pages/configuration/headers/)
 
@@ -35,7 +43,7 @@ For another static server, upload the contents of `dist/` to the document root. 
 1. Add the domain to your hosting project. Choose the canonical address, such as your apex domain or its `www` version.
 2. At your DNS provider, add the exact records or nameservers shown by the host. Configure the alternate hostname to redirect to your canonical address.
 3. Wait for domain verification and certificate provisioning. Confirm both HTTP and the alternate hostname redirect to the correct HTTPS address. Verify the certificate and response headers on the canonical hostname. [Netlify domains](https://docs.netlify.com/manage/domains/configure-domains/bring-a-domain-to-netlify/) · [Cloudflare Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Vercel custom domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain)
-4. Set `HIKE_SITE_ORIGIN` to the canonical HTTPS origin and `HIKE_INDEXABLE=true`. Rebuild and publish. Check that `/robots.txt` references `/sitemap.xml`, canonical links match the domain, and the response no longer sends the preview `X-Robots-Tag`. Submit the sitemap in Search Console if you use it.
+4. Confirm `HIKE_SITE_ORIGIN` is the canonical HTTPS origin and `HIKE_INDEXABLE=true` for production. Check that `/robots.txt` references `/sitemap.xml`, sitemap URLs match canonical links, and production responses do not send the preview `X-Robots-Tag`. Submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools after verifying domain ownership.
 5. Open the homepage, a nested service page and a missing path on the real domain. Refresh the nested page, test an enquiry, and verify expected security headers and the 404 status.
 
 ## Enquiries and direct delivery

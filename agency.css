@@ -252,6 +252,19 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
 .capability-panel ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; padding: 13px 0 0; border-top: 1px solid var(--line); list-style: none; }
 .capability-panel li { position: relative; padding: 8px 0 8px 14px; color: var(--muted); font-size: .94rem; line-height: 1.4; }
 .capability-panel li::before { content: ''; position: absolute; left: 0; top: 1.28em; width: 5px; height: 1px; background: var(--rust); }
+.answer-section .section-heading { max-width: 60ch; }
+.answer-list { border-top: 1px solid var(--line); }
+.answer-list details { border-bottom: 1px solid var(--line); }
+.answer-list summary { position: relative; padding: 19px 42px 19px 0; font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 700; list-style: none; cursor: pointer; }
+.answer-list summary::-webkit-details-marker { display: none; }
+.answer-list summary::after { content: '+'; position: absolute; right: 4px; top: 50%; color: var(--rust); font: 1.4rem/1 var(--mono); transform: translateY(-50%); transition: transform .2s ease; }
+.answer-list details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.answer-list details > p { max-width: 70ch; padding: 0 30px 20px 0; color: var(--muted); line-height: 1.65; }
+.social-link { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .32em; transition: color .2s, text-decoration-color .2s; }
+.social-link:hover, .social-link:focus-visible { color: var(--rust); text-decoration-color: currentColor; }
+.social-link span { color: var(--rust); }
+.social-link svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.social-link svg .instagram-dot { fill: currentColor; stroke: none; }
 .capabilities { border-bottom: 1px solid var(--line); margin-bottom: 9px; padding: 9px 0; }
 .capabilities summary { font-weight: 700; padding: 6px 0; }
 .capabilities ul { columns: 2 210px; padding-bottom: 8px; }

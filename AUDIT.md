@@ -2,16 +2,18 @@
 
 The enquiry implementation has since changed to server-side submission and a password-protected admin inbox. See [ENQUIRIES.md](ENQUIRIES.md) for the current setup and verification. SMTP configuration was deferred by the owner. The email-handoff tests and behavior documented in this earlier audit describe the previous release.
 
-## Current release status — 9 December 2026
+## Current release status — 13 December 2026
 
 The previous sections describe an earlier release and its local QA. The current `dist/` package was regenerated from the present source for `https://hike.company` using `.env.example`.
 
-- The package now includes production canonical URLs, Open Graph and Twitter metadata, Organization/WebSite/WebPage structured data, Service structured data on the six division pages, a sitemap and crawler rules.
+- The release adds page-specific canonical URLs with consistent trailing slashes, Open Graph and Twitter metadata, Organization/WebSite/WebPage/BreadcrumbList structured data, Service data on the six division pages, and Instagram profile links plus Organization `sameAs` data.
+- A production-only Netlify configuration builds the static site and generates its XML sitemap and sitemap reference in `robots.txt`; deploy previews are marked `noindex`. The homepage now includes concise, visible question-and-answer content.
+- Local SEO targeting is intentionally deferred. The site does not invent a business address, city, or service area. Once those details are approved, add matching Business Profile and on-site data.
 - Work and Insights now have shareable index pages, a self-initiated HIKE case study, and three full articles. Homepage cards retain their preview dialog while linking to the complete page; direct URLs work without JavaScript.
 - The static enquiry flow now prepares email or WhatsApp messages without posting to a missing API. Direct online submission is enabled only after a compatible endpoint is configured.
-- The animated opening is shorter and plays once per browser session.
+- The animated opening is short, plays on homepage entry, and respects reduced-motion preferences.
 - The homepage, generated services page, case study, and article were visually reviewed locally. The build completed; the stored automated QA and Lighthouse reports were not rerun for this release.
-- This package has not been published to the live domain. The live domain must be rebuilt or updated from `dist/` before these changes affect visitors.
+- This session verified the production build artifacts, not the live domain or Search Console/Bing indexing. Confirm the Netlify production deploy, then inspect the public sitemap, canonicals, and crawl/indexing reports.
 
 ## 1. Website audit
 

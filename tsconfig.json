@@ -8,5 +8,5 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["build.ts", "homepage.ts", "contact.ts", "pages.ts", "divisions.ts", "release.ts"]
+  "include": ["build.ts", "homepage.ts", "contact.ts", "pages.ts", "divisions.ts", "seo-content.ts", "release.ts"]
 }
