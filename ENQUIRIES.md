@@ -10,7 +10,7 @@ The endpoint is blank by default so a static deployment does not send submission
 
 ## Configuration
 
-- `HIKE_WHATSAPP_NUMBER`: public WhatsApp number in international format, digits only. The current default is India's `919488328099`.
+- `HIKE_WHATSAPP_NUMBER`: public WhatsApp number in international format, digits only. The current default is India's `919150519960`.
 - `HIKE_ENQUIRY_EMAIL`: destination inbox. Defaults to `tharunsrinivasan.hike@gmail.com`.
 - `HIKE_ENQUIRY_ENDPOINT`: optional same-origin or HTTPS API endpoint. Leave blank for static hosting.
 - `HIKE_SMTP_HOST`, `HIKE_SMTP_PORT`, `HIKE_SMTP_USER`, `HIKE_SMTP_PASSWORD` and `HIKE_SMTP_FROM`: server-only SMTP settings. Use a verified sender address. Port 465 uses implicit TLS; other ports use STARTTLS.

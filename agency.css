@@ -284,6 +284,7 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
 .detail-photo img, .portfolio-media img { width: 100%; height: 100%; object-fit: cover; }
 .portfolio-index { display: grid; gap: clamp(24px, 6vw, 72px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .portfolio-media { display: block; aspect-ratio: 1.55; }
+.portfolio-index .portfolio-media { aspect-ratio: 2.05; }
 .portfolio-entry small { display: block; margin-top: 14px; font: .875rem var(--mono); color: var(--rust); }
 .portfolio-entry h2 { font-size: clamp(1.5rem, 4vw, 3rem); letter-spacing: -.05em; margin-block: 5px; }
 .portfolio-entry p { color: var(--muted); line-height: 1.5; }

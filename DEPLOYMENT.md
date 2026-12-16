@@ -18,7 +18,7 @@ HIKE builds to static HTML, CSS, JavaScript and local assets. The production dom
 | `HIKE_INDEXABLE` | `true` for the public domain; use `false` for private previews. Netlify production is configured to generate the sitemap; branch and deploy previews are noindex. |
 | `HIKE_ENQUIRY_EMAIL` | Public enquiry address. The current default is `tharunsrinivasan.hike@gmail.com`. |
 | `HIKE_ENQUIRY_ENDPOINT` | Leave blank for a static host; email and WhatsApp open with a prepared message. Set `/api/enquiries` only when the same-origin server or API is deployed and available. |
-| `HIKE_WHATSAPP_NUMBER` | Public WhatsApp number with country code, digits only. Defaults to `919488328099`. |
+| `HIKE_WHATSAPP_NUMBER` | Public WhatsApp number with country code, digits only. Defaults to `919150519960`. |
 
 ## Search and AI discovery
 
