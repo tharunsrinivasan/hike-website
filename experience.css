@@ -96,8 +96,16 @@
 .cylinder-position { min-width: 4ch; text-align: center; font: .9rem var(--mono); }
 
 @media (max-width: 680px) {
-  .flythrough { height: calc(var(--fly-window) + 64svh); }
+  .flythrough { height: calc(var(--fly-window) + 54svh); }
   .flythrough.fly-static .fly-sticky { height: min(var(--fly-window), 540px); }
+  .fly-content { padding-bottom: clamp(28px, 7svh, 48px); }
+  .fly-content h2 { max-width: 11ch; font-size: clamp(2.6rem, 10vw, 4rem); line-height: .92; margin-block: 14px 16px; }
+  .cylinder { --card-width: min(88vw, 460px); --card-height: clamp(240px, 68vw, 340px); --radius: calc(var(--card-width) * .86); padding-block: 20px 28px; }
+  .cylinder-viewport { height: calc(var(--card-height) + 18px); }
+  .cylinder-card > span { padding: 12px; }
+  .cylinder-card strong { font-size: clamp(1.05rem, 5vw, 1.4rem); }
+  .cylinder-controls { gap: clamp(12px, 5vw, 24px); }
+  .cylinder-controls .button { min-height: 48px; padding-inline: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cylinder-ring, .cylinder-card { transform: none; }

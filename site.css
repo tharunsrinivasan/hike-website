@@ -64,6 +64,7 @@ section[id] { scroll-margin-top: 26px; }
 .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 42px); }
 .project-trigger { display: block; width: 100%; text-align: left; padding: 0; border: 0; background: transparent; }
 .project-image { display: block; background: var(--image-placeholder); overflow: hidden; aspect-ratio: 1.53; }
+.work-grid .project-image { aspect-ratio: 2.05; }
 .project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
 .project-trigger:hover img { transform: scale(1.045); }
 .project-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px 0; border-bottom: 1px solid var(--line); }
@@ -138,6 +139,10 @@ body:has(dialog[open]) { overflow: hidden; }
   .discipline-inner span { font-size: clamp(.84rem, 3.8vw, 1.22rem); }
   .discipline-inner i { font-size: .75rem; }
   .work-heading { display: block; }
+  .work-heading h2 { font-size: clamp(2.4rem, 11.5vw, 4rem); }
+  .project-meta { align-items: flex-start; gap: 8px; }
+  .project-meta strong { font-size: clamp(1.2rem, 5.5vw, 1.6rem); line-height: 1.1; }
+  .project-meta small { font-size: .75rem; }
   .section-heading > p:not(.eyebrow) { margin-top: 16px; }
   .services-grid .section-heading, .contact-grid .section-heading { margin-bottom: 0; }
 }
