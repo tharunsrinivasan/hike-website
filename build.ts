@@ -39,7 +39,7 @@ try {
   const files = ['index.html', '404.html', 'admin.html', 'admin.js', 'site.js', 'experience.js', 'intro.js',
     'motion.js', 'theme.js', 'assets/mark.svg', 'assets/hike-logo-preloader.svg',
     'assets/ridgeline-640.webp', 'assets/ridgeline-1024.webp', 'assets/ridgeline-1536.webp',
-    'assets/work-dharun.webp', 'assets/work-vitsion.webp', 'assets/work-vittec.webp'];
+    'assets/work-vitsion.webp'];
   await Promise.all(files.map((path) => cp(join(root, path), join(staging, path), { recursive: true })));
   await renderHomepage(staging);
   await writeContactPage(staging);

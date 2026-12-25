@@ -171,7 +171,7 @@
   const cards = ring ? [...ring.querySelectorAll('.cylinder-card')] : [];
   const viewport = carousel?.querySelector('.cylinder-viewport');
   const position = carousel?.querySelector('.cylinder-position');
-  if (carousel && ring && viewport && position && cards.length) {
+  if (carousel && ring && viewport && cards.length) {
   const step = 360 / cards.length;
   let turn = 0;
   let swipe;
@@ -198,7 +198,7 @@
     cards.forEach((card, cardIndex) => {
       card.inert = cardIndex !== index;
     });
-    position.textContent = (index + 1) + ' / ' + cards.length;
+    if (position) position.textContent = (index + 1) + ' / ' + cards.length;
   }
 
   carousel.querySelectorAll('[data-rotate]').forEach((button) => {

@@ -191,13 +191,9 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
         '<a class="text-link" href="/services/">All six divisions</a>'
     })),
     save('work', {
-      title: 'Selected digital work from HIKE', label: 'Work', active: '/work',
-      intro: 'A film community, a technology centre and a creative freelancer—each with a digital home shaped around its own story.',
-      body: '<div class="portfolio-index">' + [
-        projectCard('VIT-TEC', 'Education · Industry engagement', 'https://sporic-umber.vercel.app/', '/assets/work-vittec.webp', 'VIT-TEC website homepage showing industry engagement, corporate programs and partner logos.', 'A clear front door for corporate programs, industry partnerships and training at VIT Chennai.'),
-        projectCard('VITSION Movie Makers Club', 'Film · Student community', 'https://vitsionvitc.in/', '/assets/work-vitsion.webp', 'VITSION Movie Makers Club website with navigation for films, events, gallery and team.', 'A cinematic home for VIT Chennai’s filmmaking community, bringing films, events and members into view.'),
-        projectCard('Dharun Konidhala', 'Personal brand · Portfolio', 'https://dharunkonidhala.in/', '/assets/work-dharun.webp', 'Dharun Konidhala portfolio homepage with blue and yellow identity and freelance call to action.', 'A bold portfolio that puts Dharun’s profile, services, past projects and freelance contact in the spotlight.')
-      ].join('') + '</div>'
+      title: 'VITSION Movie Makers Club website', label: 'Work', active: '/work',
+      intro: 'A cinematic home for VIT Chennai’s filmmaking community, bringing films, events and members into view.',
+      body: '<div class="portfolio-index portfolio-index-single">' + projectCard('VITSION Movie Makers Club', 'Film · Student community', 'https://vitsionvitc.in/', '/assets/work-vitsion.webp', 'VITSION Movie Makers Club website with navigation for films, events, gallery and team.', 'A digital home for student filmmakers to share films, gather for events and grow their creative community.') + '</div>'
     }),
     save('work-hike', {
       title: 'HIKE Field Notes: an in-house identity and website', label: 'Work / In-house project',
