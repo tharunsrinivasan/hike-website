@@ -103,8 +103,34 @@
 .hero .intro { max-width: 58ch; }
 .hero-subanswer { color: var(--muted); font-size: .95rem; line-height: 1.6; max-width: 56ch; margin: 0; }
 .hero .actions { margin-top: clamp(8px, 1.2vw, 16px); }
-.benefit-list { display: grid; gap: 10px; margin: 18px 0 22px; padding-left: 18px; color: var(--muted); line-height: 1.6; }
-.benefit-list strong { color: var(--ink); }
+.benefit-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.benefit-list li {
+  display: grid;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--panel) 0%, color-mix(in srgb, var(--panel) 78%, var(--brand-primary) 22%) 100%);
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.55;
+  transition: transform .24s ease, border-color .24s ease, background-color .24s ease, box-shadow .24s ease;
+}
+.benefit-list li:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-bright);
+  box-shadow: 0 12px 28px #05091455, 0 0 0 1px var(--gold-soft);
+}
+.benefit-list strong { color: var(--ink); font-size: 1rem; letter-spacing: -.01em; }
+.benefit-list span { color: var(--muted); }
 .services-table-shell { margin-top: clamp(32px, 4vw, 56px); }
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--paper); }
 .services-table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: .93rem; line-height: 1.5; }
@@ -113,6 +139,9 @@
 .services-table thead th { font: 600 .78rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .services-table tbody th { font-weight: 700; color: var(--ink); white-space: nowrap; }
 .services-table tbody td { color: var(--muted); }
+.services-table tbody tr { transition: background-color .2s ease; }
+.services-table tbody tr:hover { background: linear-gradient(90deg, var(--gold-soft), var(--cobalt-soft)); }
+.services-table tbody tr:hover th { color: var(--gold-bright); }
 .services-table tbody tr:last-child th, .services-table tbody tr:last-child td { border-bottom: 0; }
 .project-summary { margin-top: 14px; color: var(--muted); line-height: 1.6; max-width: 65ch; }
 .insights-preview .editorial-index { margin-top: 24px; }
@@ -156,7 +185,7 @@
 .capability-branch ul { margin-top: 0; }
 
 .agency-intro, .approach, .community { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(20px, 7vw, 110px); }
-.agency-intro { align-items: end; }
+.agency-intro { align-items: start; position: relative; }
 .agency-intro .section-heading, .approach .section-heading, .community .section-heading { margin: 0; }
 .prose p, .principles p { max-width: 52ch; color: var(--muted); font-size: 1.125rem; line-height: 1.56; }
 .prose .lead { margin-bottom: 7px; color: var(--ink); font-size: clamp(1.5rem, 3.5vw, 2.65rem); font-weight: 700; letter-spacing: -.05em; }
@@ -166,14 +195,55 @@
   .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-.services summary { display: grid; grid-template-columns: 2.2rem 1fr 24px; }
-.services summary small { font: .875rem var(--mono); color: var(--rust); align-self: center; }
-.services summary span { width: 24px; }
-.services details summary strong { transition: translate .25s ease; }
-.services details summary:hover strong { translate: 4px 0; }
-.services summary span::after { transition: transform .28s ease; }
-.service-panel { margin-inline-start: calc(2.2rem + 14px); }
-.service-panel .text-link { display: inline-block; margin-top: 10px; }
+.services {
+  background: radial-gradient(ellipse 65% 50% at 88% 12%, var(--cobalt-glow), transparent 65%),
+    radial-gradient(ellipse 45% 40% at 10% 85%, var(--gold-soft), transparent 60%),
+    var(--service-surface);
+}
+.services .service-list details {
+  position: relative;
+  padding: 20px 18px 20px 20px;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  transition: background-color .25s ease, border-left-color .25s ease, transform .25s ease;
+}
+.services .service-list details:first-child { border-top: 1px solid var(--line); }
+.services .service-list details:hover,
+.services .service-list details[open] {
+  border-left-color: var(--orange);
+  background: linear-gradient(90deg, var(--gold-soft) 0%, var(--cobalt-soft) 55%, transparent 100%);
+}
+.services summary { display: grid; grid-template-columns: 2.4rem 1fr 30px; align-items: center; cursor: pointer; }
+.services summary small {
+  font: 600 .875rem var(--mono);
+  color: var(--rust);
+  align-self: center;
+  transition: color .2s ease, transform .2s ease;
+}
+.services summary:hover small,
+.services details[open] summary small { color: var(--gold-bright); transform: scale(1.06); }
+.services summary span {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition: border-color .22s ease, background-color .22s ease, transform .22s ease;
+}
+.services summary:hover span,
+.services details[open] summary span {
+  border-color: var(--orange);
+  background: var(--gold-soft);
+}
+.services details summary strong { transition: translate .25s ease, color .22s ease; }
+.services details summary:hover strong,
+.services details[open] summary strong { translate: 6px 0; color: var(--gold-bright); }
+.services summary span::before, .services summary span::after { top: 50%; left: 50%; width: 12px; height: 2px; transform: translate(-50%, -50%); transition: transform .25s ease, background-color .2s ease; }
+.services details:not([open]) summary span::after { transform: translate(-50%, -50%) rotate(90deg); }
+.services summary:hover span::before, .services summary:hover span::after { background: var(--gold-bright); }
+.service-panel { margin-inline-start: calc(2.4rem + 14px); }
+.service-panel .text-link { display: inline-block; margin-top: 12px; color: var(--orange); }
+.service-panel .text-link:hover { color: var(--gold-bright); }
 @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
   .service-list details, .capabilities { interpolate-size: allow-keywords; }
   :is(.service-list details, .capabilities)::details-content {
@@ -185,13 +255,28 @@
 }
 
 .trail { list-style: none; padding: 0; margin: 0; counter-reset: route; }
-.trail li { position: relative; padding: 0 0 28px 56px; counter-increment: route; }
-.trail li:not(:last-child)::after { content: ''; position: absolute; left: 16px; top: 34px; bottom: 0; border-left: 1px dashed var(--rust); }
+.trail li {
+  position: relative;
+  padding: 18px 20px 20px 64px;
+  margin-bottom: 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  counter-increment: route;
+  transition: background-color .25s ease, border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.trail li:not(:last-child)::after { content: ''; position: absolute; left: 32px; top: 56px; bottom: -14px; border-left: 1px dashed var(--rust); transition: border-color .25s ease; }
+.trail li:hover {
+  transform: translateX(6px);
+  border-color: var(--gold-glow);
+  background: linear-gradient(120deg, var(--panel) 0%, var(--cobalt-soft) 70%, var(--gold-soft) 100%);
+  box-shadow: 0 10px 28px #05091448;
+}
+.trail li:hover:not(:last-child)::after { border-left-color: var(--gold-bright); }
 .trail li::before {
   content: counter(route, decimal-leading-zero);
   position: absolute;
-  top: 1px;
-  left: 0;
+  top: 20px;
+  left: 16px;
   display: grid;
   width: 34px;
   height: 34px;
@@ -199,12 +284,18 @@
   border: 1px solid var(--rust);
   color: var(--rust);
   border-radius: 50%;
-  font: .85rem var(--mono);
-  transition: background-color .25s, color .25s;
+  font: 600 .85rem var(--mono);
+  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
-.trail li:hover::before { background: var(--rust); color: var(--paper); }
-.trail h3, .principles h3 { font-size: clamp(1.5rem, 3.1vw, 2.2rem); letter-spacing: -.05em; }
-.trail p { color: var(--muted); line-height: 1.55; margin-top: 5px; }
+.trail li:hover::before {
+  background: var(--orange);
+  color: var(--paper);
+  box-shadow: 0 0 18px var(--gold-glow);
+  transform: scale(1.08);
+}
+.trail h3, .principles h3 { font-size: clamp(1.5rem, 3.1vw, 2.2rem); letter-spacing: -.05em; transition: color .22s ease; }
+.trail li:hover h3 { color: var(--gold-bright); }
+.trail p { color: var(--muted); line-height: 1.55; margin-top: 6px; }
 .business-types { align-self: end; }
 .business-types ul { padding: 0; list-style: none; margin: 0 0 18px; }
 .business-types li { border-bottom: 1px solid var(--line); padding: 10px 0; font-weight: 600; }
@@ -488,4 +579,31 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
 @media (prefers-reduced-motion: reduce) {
   .summit.in-view > img, dialog[open], dialog[open]::backdrop,
   .media-pending::before, .intro-landing.intro-playing .hero :is(.hero-display b, h1 b, .hero-image, .hero-mark img, .hero-message) { animation: none; }
+}
+
+
+/* Palette depth: cobalt, gold, warm amber & teal subtle accents */
+.discipline-band {
+  background: linear-gradient(90deg, var(--dark-band) 0%, color-mix(in srgb, var(--dark-band) 78%, var(--brand-primary) 22%) 50%, var(--dark-band) 100%);
+  border-block: 1px solid color-mix(in srgb, var(--line) 70%, var(--orange) 30%);
+}
+.discipline-inner i { color: var(--orange); }
+.eyebrow .dash { background: linear-gradient(90deg, var(--orange), var(--amber-warm)); }
+.editorial-index a {
+  transition: background-color .22s ease, padding-inline .22s ease, border-color .22s ease;
+}
+.editorial-index a:hover {
+  background: linear-gradient(90deg, var(--gold-soft), var(--cobalt-soft), transparent);
+  padding-inline: 14px;
+  border-color: var(--gold-glow);
+}
+.table-wrap { border-color: color-mix(in srgb, var(--line) 80%, var(--brand-primary) 20%); }
+.services-table caption { color: var(--orange); }
+@media (max-width: 680px) {
+  .benefit-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .benefit-list li { padding: 14px 16px; }
+  .services .service-list details { padding: 16px 12px 16px 14px; }
+  .trail li { padding: 14px 14px 16px 54px; }
+  .trail li::before { left: 10px; top: 16px; }
+  .trail li:not(:last-child)::after { left: 26px; top: 52px; }
 }
