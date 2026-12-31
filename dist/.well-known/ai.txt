@@ -1,0 +1,6 @@
+Site: HIKE
+URL: https://www.hike.company/
+Contact: tharunsrinivasan.hike@gmail.com
+LLMs-Txt: https://www.hike.company/llms.txt
+Robots-Txt: https://www.hike.company/robots.txt
+Note: AI crawler access is governed by robots.txt.

@@ -5,12 +5,14 @@ import { instagramUrl } from './seo-content.ts';
 
 interface LayoutOptions {
   title: string;
+  pageTitle?: string;
   label: string;
   intro: string;
   body: string;
   service?: string;
   active?: string;
   pageKind?: 'article-page' | 'case-study-page';
+  breadcrumbs?: [string, string][];
 }
 
 const entities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -29,8 +31,10 @@ const paragraph = (copy: string): string => `<p>${escape(copy)}</p>`;
 const items = (entries: string[]): string => `<ul>${entries.map((entry) => `<li>${escape(entry)}</li>`).join('')}</ul>`;
 const contactHref = (division = ''): string => division ? `/contact/?service=${division}` : '/contact/';
 
-function layout({ title, label, intro, body, service, active = '', pageKind = '' }: LayoutOptions): string {
+function layout({ title, pageTitle, label, intro, body, service, active = '', pageKind = '', breadcrumbs }: LayoutOptions): string {
   activeNavigation = active;
+  const trail: [string, string][] = breadcrumbs ?? [['Home', '/'], [title, '']];
+  const breadcrumbHtml = `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${trail.map(([name, href], idx) => idx === trail.length - 1 || !href ? `<li aria-current="page">${escape(name)}</li>` : `<li><a href="${escape(href)}">${escape(name)}</a></li>`).join('')}</ol></nav>`;
   return `<!doctype html>
 <html lang="en" data-theme="dark" data-appearance="dark">
 <head>
@@ -39,7 +43,7 @@ function layout({ title, label, intro, body, service, active = '', pageKind = ''
   <meta name="description" content="${escape(intro)}">
   <meta name="theme-color" content="#111827">
   <script src="/theme.js"></script>
-  <title>${escape(title)} | HIKE Integrated Creative Agency</title>
+  <title>${escape(pageTitle ?? `${title} | HIKE Integrated Creative Agency`)}</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/agency.css">
@@ -58,14 +62,15 @@ function layout({ title, label, intro, body, service, active = '', pageKind = ''
   </div></header>
   <main id="main">
     <div class="detail-hero shell">
+      ${breadcrumbHtml}
       <p class="eyebrow"><span class="dash"></span>${escape(label)}</p>
       <h1 data-reveal>${escape(title)}</h1>
       <p>${escape(intro)}</p>
     </div>
     <div class="shell detail-content">${body}</div>
-    <div class="detail-cta"><div class="shell"><p>Every Step Forward Matters.</p><a class="button button-dark" href="${contactHref(service)}">Start a project</a></div></div>
+    <div class="detail-cta"><div class="shell"><p>Every Step Forward Matters.</p><a class="button button-dark" href="${contactHref(service)}">Start your project</a></div></div>
   </main>
-  <footer class="footer"><div class="shell footer-inner">${logo}<nav class="footer-nav" aria-label="Footer navigation">${linksHtml()}<a href="${contactHref()}">Contact</a></nav><a class="social-link" href="${instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Follow HIKE on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="instagram-dot" cx="17.5" cy="6.5" r=".8"></circle></svg>Instagram <span aria-hidden="true">↗</span></a><a class="text-link" href="#top">Back to top</a></div></footer>
+  <footer class="footer"><div class="shell footer-inner">${logo}<nav class="footer-nav" aria-label="Footer navigation">${linksHtml()}<a href="${contactHref()}">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav><a class="social-link" href="${instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Follow HIKE on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="instagram-dot" cx="17.5" cy="6.5" r=".8"></circle></svg>Instagram <span aria-hidden="true">↗</span></a><a class="text-link" href="#top">Back to top</a></div></footer>
 </body>
 </html>`;
 }
@@ -159,9 +164,13 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
       body: indexRows(divisions.map((division) => ['/' + division.id + '/', division.title, division.intro]))
     }),
     save('about', {
-      title: 'Every business is on a journey.', label: 'About HIKE', active: '/about',
-      intro: 'HIKE brings strategy, creativity and marketing together to help businesses take their next step.',
-      body: section('A connected creative partner', '<p>Every business has a different starting point. We take time to understand yours, then bring the right mix of brand, design, digital and marketing expertise around one shared brief.</p><p>One team, one direction, and clear work your people can use.</p>') + indexRows([['/services/', 'Explore our six divisions', 'Find the capabilities that fit your next step.'], ['/work/', 'See selected work', 'View HIKE Field Notes, our in-house studio project.']])
+      title: 'About HIKE',
+      pageTitle: 'About HIKE | Integrated Creative Agency',
+      label: 'About HIKE',
+      active: '/about',
+      breadcrumbs: [['Home', '/'], ['About', '']],
+      intro: 'HIKE brings strategy, creativity, digital web and marketing together to help businesses take their next step.',
+      body: section('Every business is on a journey', '<p>Every business has a different starting point. We take time to understand yours, then bring the right mix of brand, design, digital and marketing expertise around one shared brief.</p><p>One team, one direction, and clear work your people can use.</p>') + indexRows([['/services/', 'Explore our six divisions', 'Find the capabilities that fit your next step.'], ['/work/', 'See selected work', 'View VITSION Movie Makers Club and our portfolio.']])
     }),
     save('approach', {
       title: 'Every step forward matters.', label: 'Our approach', active: '/approach',
@@ -177,6 +186,7 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
       title: division.title,
       label: 'Services / Division ' + String(index + 1).padStart(2, '0'),
       active: '/' + division.id,
+      breadcrumbs: [['Home', '/'], ['Services', '/services/'], [division.title, '']],
       intro: division.intro,
       service: division.id,
       body: section('What we do', paragraph(division.description)) +
@@ -198,6 +208,7 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
     save('work-hike', {
       title: 'HIKE Field Notes: an in-house identity and website', label: 'Work / In-house project',
       active: '/work', pageKind: 'case-study-page',
+      breadcrumbs: [['Home', '/'], ['Work', '/work/'], ['HIKE Field Notes', '']],
       intro: 'A self-initiated exploration of how one creative direction can carry the HIKE identity across a responsive agency website.',
       body: '<figure class="case-study-hero"><img src="/assets/ridgeline-1024.webp" srcset="/assets/ridgeline-640.webp 640w, /assets/ridgeline-1024.webp 1024w, /assets/ridgeline-1536.webp 1536w" sizes="(max-width: 800px) 100vw, 1480px" alt="Black and white mountain ridges behind the HIKE wordmark" width="1536" height="1024"><figcaption>An in-house visual direction developed for HIKE.</figcaption></figure>' + articleBody([
         ['The brief', [
@@ -218,11 +229,22 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
         ]]
       ])
     }),
+    save('privacy-policy', {
+      title: 'Privacy Policy',
+      pageTitle: 'Privacy Policy | HIKE Integrated Creative Agency',
+      label: 'Legal / Draft for review',
+      breadcrumbs: [['Home', '/'], ['Privacy Policy', '']],
+      intro: 'Draft summary of how this website handles project enquiry details and third-party handoffs. To be reviewed and finalised by HIKE.',
+      body: section('Draft notice', '<p><strong>Draft for owner review:</strong> Please confirm data retention, analytics or cookie usage, and the dedicated privacy contact email before publishing this policy as final.</p>') +
+        section('How enquiries work', '<p>When you use the project enquiry form in the default static configuration, your browser prepares a message locally for you to review and send through either WhatsApp or your own email app. No enquiry data is sent to a background server unless an enquiry endpoint is explicitly configured.</p><p>If you choose to continue on WhatsApp or email, the information you include is sent directly through that service and handled under the respective provider’s terms and privacy policy.</p>') +
+        section('Cookies and analytics', '<p>The current website codebase does not load third-party advertising trackers or analytics scripts. Basic browser requests to the hosting provider may generate standard server logs (such as IP address, browser type and requested path) for security and uptime.</p>') +
+        section('Contact for privacy questions', '<p>If you have questions about how your enquiry details are handled, email <a class="text-link" href="mailto:tharunsrinivasan.hike@gmail.com">tharunsrinivasan.hike@gmail.com</a>.</p>')
+    }),
     save('insights', {
       title: 'Ideas for the next step', label: 'Insights', active: '/insights',
       intro: 'Practical notes on brand identity, websites and marketing, written to help you make the next decision clearer.',
       body: indexRows(guides.map(([id, page]) => ['/' + id + '/', page.title, page.intro]))
     }),
-    ...guides.map(([id, page]) => save(id, page))
+    ...guides.map(([id, page]) => save(id, { ...page, breadcrumbs: [['Home', '/'], ['Insights', '/insights/'], [page.title, '']] }))
   ]);
 }
