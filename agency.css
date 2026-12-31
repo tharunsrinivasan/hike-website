@@ -9,6 +9,7 @@
   align-items: center;
   gap: 12px 28px;
 }
+.hero-copy { align-items: start; }
 .hero-kicker { padding-block: 0 9px; border-bottom: 1px solid var(--line); }
 .hero-jump {
   justify-self: end;
@@ -329,9 +330,9 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
 .media-pending::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 24%, #f2f5fc17 51%, transparent 78%); animation: media-sheen 1.65s ease-in-out infinite; }
 @keyframes media-sheen { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
 
-.intro-landing.intro-playing .hero h1 b { animation: hero-ascend .64s cubic-bezier(.22, .8, .22, 1) both; }
-.intro-landing.intro-playing .hero h1 span:nth-child(2) b { animation-delay: .04s; }
-.intro-landing.intro-playing .hero h1 span:nth-child(3) b { animation-delay: .08s; }
+.intro-landing.intro-playing .hero-display b { animation: hero-ascend .64s cubic-bezier(.22, .8, .22, 1) both; }
+.intro-landing.intro-playing .hero-display span:nth-child(2) b { animation-delay: .04s; }
+.intro-landing.intro-playing .hero-display span:nth-child(3) b { animation-delay: .08s; }
 .intro-landing.intro-playing .hero-image { animation: hero-unmask var(--intro-handoff) cubic-bezier(.22, .8, .22, 1) both; }
 .intro-landing.intro-playing .hero-mark img { animation: hero-mark-arrive var(--intro-handoff) cubic-bezier(.22, .8, .22, 1) both; }
 .intro-landing.intro-playing .hero-message { animation: hero-copy-arrive .57s .15s ease-out both; }
@@ -369,7 +370,8 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
   .photo-corner { top: 9px; right: 9px; width: 17px; height: 17px; }
   .hero-copy { grid-template-columns: minmax(0, 1fr); }
   .hero-message { justify-self: start; }
-  .hero h1 { font-size: clamp(1.8rem, 8.25vw, 3.75rem); }
+  .hero-display { font-size: clamp(2.1rem, 9.5vw, 3.5rem); line-height: .98; letter-spacing: -.065em; }
+  .hero h1 { font-size: clamp(1.05rem, 4.4vw, 1.35rem); line-height: 1.32; letter-spacing: -.015em; max-width: 100%; }
   .nav { gap: 10px 19px; }
   .nav > a:not(.button)::after { bottom: 2px; }
   .agency-intro, .approach, .community, .principles, .detail-block, .portfolio-index { grid-template-columns: minmax(0, 1fr); }
@@ -405,7 +407,25 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
   .nav-submenu a { min-height: 44px; display: flex; align-items: center; }
   .hero { gap: 16px; padding-block: 18px 34px; }
   .hero-copy { gap: 16px; }
-  .hero h1 { font-size: clamp(2rem, 9vw, 3.5rem); line-height: .98; letter-spacing: -.07em; }
+  .hero-display { font-size: clamp(2.1rem, 9.5vw, 3.35rem); line-height: .98; letter-spacing: -.065em; }
+  .hero h1 { font-size: clamp(1.05rem, 4.4vw, 1.35rem); line-height: 1.32; letter-spacing: -.015em; max-width: 100%; }
+  .hero-titles, .hero-message, .prose, .services-grid > *, .approach > *, .contact-grid > * { min-width: 0; }
+  .hero-message { width: 100%; gap: 10px; }
+  .hero-subanswer { font-size: .92rem; line-height: 1.55; }
+  .benefit-list { padding-left: 16px; font-size: .96rem; }
+  .table-wrap { overflow-x: visible; border: 0; background: transparent; }
+  .services-table { min-width: 0; display: block; }
+  .services-table caption { display: block; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+  .services-table thead { display: none; }
+  .services-table tbody { display: grid; gap: 12px; margin-top: 12px; }
+  .services-table tbody tr { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--line); background: var(--paper); }
+  .services-table th, .services-table td { display: grid; gap: 3px; padding: 0; border: 0; white-space: normal; }
+  .services-table tbody th { font-size: 1.05rem; }
+  .services-table td::before { content: attr(data-label); font: 600 .7rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .breadcrumbs li { overflow-wrap: anywhere; }
+  .contact-breadcrumb { padding-top: 18px; }
+  .last-updated { margin-top: 10px; }
+  .project-summary { font-size: .96rem; }
   .hero .intro { font-size: 1.05rem; line-height: 1.5; }
   .hero .actions { gap: 12px 18px; }
   .button { min-height: 48px; }
@@ -458,7 +478,8 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
   .header-actions .button { padding-inline: 9px; font-size: .82rem; }
   .header-inner { column-gap: 7px; }
   .home-page .header .logo .logo-wordmark { width: 68px; }
-  .hero h1 { font-size: clamp(1.8rem, 8.8vw, 2.2rem); }
+  .hero-display { font-size: clamp(1.85rem, 9.2vw, 2.2rem); }
+  .hero h1 { font-size: 1rem; line-height: 1.32; }
   .hero-kicker .eyebrow { font-size: .68rem; }
   .hero-jump { font-size: .75rem; }
   .contact-step-actions { flex-wrap: wrap; }
@@ -466,5 +487,5 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .summit.in-view > img, dialog[open], dialog[open]::backdrop,
-  .media-pending::before, .intro-landing.intro-playing .hero :is(h1 b, .hero-image, .hero-mark img, .hero-message) { animation: none; }
+  .media-pending::before, .intro-landing.intro-playing .hero :is(.hero-display b, h1 b, .hero-image, .hero-mark img, .hero-message) { animation: none; }
 }

@@ -24,7 +24,7 @@ body { position: relative; }
   opacity: 0;
   transition: opacity var(--intro-handoff) ease;
 }
-.intro-active:not(.intro-landing) .site-intro::before { opacity: .88; transition: opacity var(--intro-handoff) ease; }
+.intro-active:not(.intro-landing) .site-intro::before { opacity: 0; transition: opacity var(--intro-handoff) ease; }
 .intro-active:not(.intro-landing) :is(.header, #main, .footer, .skip) { opacity: 1; }
 .intro-active.intro-landing :is(.header, #main, .footer) {
   transition: opacity var(--intro-handoff) ease;

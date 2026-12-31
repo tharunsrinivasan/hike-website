@@ -190,7 +190,7 @@
 
   function rotate(amount) {
     if (ring.contains(document.activeElement) && amount) {
-      carousel.querySelector('[data-rotate="' + amount + '"]').focus({ preventScroll: true });
+      carousel.querySelector('[data-rotate="' + amount + '"]')?.focus({ preventScroll: true });
     }
     turn += amount;
     const index = ((turn % cards.length) + cards.length) % cards.length;
@@ -204,11 +204,13 @@
   carousel.querySelectorAll('[data-rotate]').forEach((button) => {
     button.addEventListener('click', () => rotate(Number(button.dataset.rotate)));
   });
-  carousel.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    rotate(event.key === 'ArrowLeft' ? -1 : 1);
-  });
+  if (cards.length > 1) {
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      rotate(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+  }
   viewport.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'touch') swipe = { x: event.clientX, y: event.clientY };
   });

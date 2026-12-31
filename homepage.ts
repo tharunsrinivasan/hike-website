@@ -34,10 +34,10 @@ function renderDivision(index: number): string {
 
 function renderServicesTable(): string {
   const rows = divisions.map((division) => `<tr>
-            <th scope="row">${escapeHtml(division.title)}</th>
-            <td>${escapeHtml(division.groups.map(([name]) => name).join(', '))}</td>
-            <td>${escapeHtml(divisionStartWhen[division.id] ?? division.intro)}</td>
-            <td><a class="text-link" href="/${division.id}/">${escapeHtml(divisionLinkText[division.id] ?? 'Explore')}</a></td>
+            <th scope="row" data-label="Division">${escapeHtml(division.title)}</th>
+            <td data-label="What it covers">${escapeHtml(division.groups.map(([name]) => name).join(', '))}</td>
+            <td data-label="When to start here">${escapeHtml(divisionStartWhen[division.id] ?? division.intro)}</td>
+            <td data-label="Details"><a class="text-link" href="/${division.id}/">${escapeHtml(divisionLinkText[division.id] ?? 'Explore')}</a></td>
           </tr>`).join('\n          ');
   return `<div class="table-wrap" role="region" aria-labelledby="services-table-caption" tabindex="0">
         <table class="services-table">

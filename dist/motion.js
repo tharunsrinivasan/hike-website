@@ -43,7 +43,7 @@
     function updateNavigation() {
       frame = 0;
       const threshold = window.innerHeight * .36;
-      const next = navigationSections.findLast(({ section }) => section.getBoundingClientRect().top <= threshold)?.link;
+      const next = [...navigationSections].reverse().find(({ section }) => section.getBoundingClientRect().top <= threshold)?.link;
       if (next === current) return;
       current?.removeAttribute('aria-current');
       next?.setAttribute('aria-current', 'location');
