@@ -157,7 +157,7 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
 
   await Promise.all([
     save('services', {
-      title: 'Six divisions. One creative partner.',
+      title: 'Five divisions. One creative partner.',
       label: 'Services',
       active: '/services',
       intro: 'Find the expertise you need at this stage of your journey. Bring in one division or connect several around a shared brief.',
@@ -170,7 +170,7 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
       active: '/about',
       breadcrumbs: [['Home', '/'], ['About', '']],
       intro: 'HIKE brings strategy, creativity, digital web and marketing together to help businesses take their next step.',
-      body: section('Every business is on a journey', '<p>Every business has a different starting point. We take time to understand yours, then bring the right mix of brand, design, digital and marketing expertise around one shared brief.</p><p>One team, one direction, and clear work your people can use.</p>') + indexRows([['/services/', 'Explore our six divisions', 'Find the capabilities that fit your next step.'], ['/work/', 'See selected work', 'View VITSION Movie Makers Club and our portfolio.']])
+      body: section('Every business is on a journey', '<p>Every business has a different starting point. We take time to understand yours, then bring the right mix of brand, design, digital and marketing expertise around one shared brief.</p><p>One team, one direction, and clear work your people can use.</p>') + indexRows([['/services/', 'Explore our five divisions', 'Find the capabilities that fit your next step.'], ['/work/', 'See selected work', 'View VITSION Movie Makers Club and our portfolio.']])
     }),
     save('approach', {
       title: 'Every step forward matters.', label: 'Our approach', active: '/approach',
@@ -198,7 +198,7 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
           ? section('Related work', `<p><a class="text-link" href="/work-hike/">${escape(division.example[1])}</a> · In-house agency project</p>`)
           : section('Example application', paragraph(division.application ?? ''))) +
         section('Frequently asked questions', division.faq.map(([question, answer]) => `<details class="capabilities"><summary>${escape(question)}</summary>${paragraph(answer)}</details>`).join('')) +
-        '<a class="text-link" href="/services/">All six divisions</a>'
+        '<a class="text-link" href="/services/">All five divisions</a>'
     })),
     save('work', {
       title: 'VITSION Movie Makers Club website', label: 'Work', active: '/work',
@@ -238,7 +238,7 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
       body: section('Draft notice', '<p><strong>Draft for owner review:</strong> Please confirm data retention, analytics or cookie usage, and the dedicated privacy contact email before publishing this policy as final.</p>') +
         section('How enquiries work', '<p>When you use the project enquiry form in the default static configuration, your browser prepares a message locally for you to review and send through either WhatsApp or your own email app. No enquiry data is sent to a background server unless an enquiry endpoint is explicitly configured.</p><p>If you choose to continue on WhatsApp or email, the information you include is sent directly through that service and handled under the respective provider’s terms and privacy policy.</p>') +
         section('Cookies and analytics', '<p>The current website codebase does not load third-party advertising trackers or analytics scripts. Basic browser requests to the hosting provider may generate standard server logs (such as IP address, browser type and requested path) for security and uptime.</p>') +
-        section('Contact for privacy questions', '<p>If you have questions about how your enquiry details are handled, email <a class="text-link" href="mailto:tharunsrinivasan.hike@gmail.com">tharunsrinivasan.hike@gmail.com</a>.</p>')
+        section('Contact for privacy questions', '<p>If you have questions about how your enquiry details are handled, email <a class="text-link" href="mailto:hikeintegratedagency@gmail.com">hikeintegratedagency@gmail.com</a>.</p>')
     }),
     save('insights', {
       title: 'Ideas for the next step', label: 'Insights', active: '/insights',

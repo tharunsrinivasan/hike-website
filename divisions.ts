@@ -96,21 +96,6 @@ export const divisions: Division[] = [
     process: 'We agree on the audience, formats and publishing needs, plan production, then review the work in context before delivery or ongoing management.',
     application: 'For a product launch, plan photography, short-form edits and captions together so one brief supports several channels.',
     faq: [['Can you produce content for our team to publish?', 'Yes. Production and channel management can be scoped together or separately.'], ['Can we make assets for several channels from one brief?', 'Yes. We plan the formats and uses before production so the work can travel across the right channels.']]
-  },
-  {
-    id: 'advertising-experiences', title: 'Advertising & Brand Experiences',
-    intro: 'Take your brand beyond screens and make the experience count.',
-    description: 'We connect campaign ideas with the media, places and moments where people encounter a brand, from a launch to a shop floor or an exhibition.',
-    problems: ['A launch needs a campaign that works across different places and channels.', 'Physical brand materials feel disconnected from the wider identity.', 'A public-facing campaign needs a clearer message and media plan.'],
-    groups: [
-      ['Campaigns & media', 'Advertising Strategy|Advertising Campaigns|Creative Campaign Development|Media Planning|Media Buying|Print Advertising|Newspaper Advertising|Magazine Advertising|Outdoor Advertising|Billboard Advertising|Transit Advertising|Radio Advertising|Television Advertising|Digital Advertising|Programmatic Advertising|Paid Social Campaigns'],
-      ['Public relations', 'Public Relations|Press Releases|Media Relations|Brand Reputation Management'],
-      ['Live & physical experiences', 'Product Launch Events|Brand Activations|Experiential Marketing|Event Branding|Exhibition Stall Design|Trade Show Branding|Retail Branding|Store Branding|Office Branding|Event Backdrops|Product Displays|Point-of-Sale Materials|Corporate Gifting|Promotional Products|Vehicle Branding|Environmental Graphics']
-    ],
-    deliverables: 'A campaign concept, media or communication plan, creative assets or branded environment designs, according to the brief.',
-    process: 'We start with the audience and where the encounter happens, develop the campaign idea, then adapt the work to its media and production requirements.',
-    application: 'For an exhibition, carry one idea from the invitation and event signage through to the stand and follow-up materials.',
-    faq: [['Can we plan a launch across digital and physical channels?', 'Yes. We can scope the campaign, content and physical touchpoints around the same launch objective.'], ['Can we work with our existing media or production partners?', 'Yes. We agree on responsibilities and file requirements at the start so the work can move smoothly between teams.']]
   }
 ];
 

@@ -3,9 +3,10 @@ import { ENQUIRY_EMAIL } from './_lib.ts';
 
 export default function handler(req: IncomingMessage, res: ServerResponse): void {
   const whatsapp = (process.env.HIKE_WHATSAPP_NUMBER || '919150519960').trim();
+  const endpoint = (process.env.HIKE_ENQUIRY_ENDPOINT || '/api/enquiries').trim();
   const payload = `globalThis.HIKE_CONTACT = ${JSON.stringify({
     email: ENQUIRY_EMAIL,
-    endpoint: '/api/enquiries',
+    endpoint,
     whatsapp
   })};\n`;
   res.setHeader('Content-Type', 'application/javascript; charset=utf-8');

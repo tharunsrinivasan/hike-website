@@ -11,8 +11,7 @@ const divisionStartWhen: Record<string, string> = {
   'creative-design': 'You need consistent visual materials across presentations, packaging, print or digital campaigns.',
   'digital-web': 'You need website design, a redesign, a landing page or a responsive web application.',
   'marketing-growth': 'You want a clear plan for digital marketing, search visibility, paid campaigns or lead generation.',
-  'social-content': 'You need ongoing social media management, photography, video edits or a consistent voice.',
-  'advertising-experiences': 'You are planning a launch campaign, media buy, exhibition stand or physical brand activation.'
+  'social-content': 'You need ongoing social media management, photography, video edits or a consistent voice.'
 };
 
 const divisionLinkText: Record<string, string> = {
@@ -20,8 +19,7 @@ const divisionLinkText: Record<string, string> = {
   'creative-design': 'Explore design',
   'digital-web': 'Explore web design',
   'marketing-growth': 'Explore marketing',
-  'social-content': 'Explore social content',
-  'advertising-experiences': 'Explore campaigns'
+  'social-content': 'Explore social content'
 };
 
 function renderDivision(index: number): string {
@@ -41,7 +39,7 @@ function renderServicesTable(): string {
           </tr>`).join('\n          ');
   return `<div class="table-wrap" role="region" aria-labelledby="services-table-caption" tabindex="0">
         <table class="services-table">
-          <caption id="services-table-caption">Overview of HIKE’s six integrated creative divisions</caption>
+          <caption id="services-table-caption">Overview of HIKE’s five integrated creative divisions</caption>
           <thead>
             <tr>
               <th scope="col">Division</th>

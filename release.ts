@@ -148,7 +148,7 @@ export async function writeRelease(directory: string): Promise<void> {
             '@type': 'ContactPoint', contactType: 'project enquiries', email,
             ...(whatsapp ? { telephone: '+' + whatsapp } : {}), url: new URL('/contact/', origin).href
           },
-          description: 'Integrated creative agency offering branding, website design, digital marketing, content and brand experiences across six divisions.'
+          description: 'Integrated creative agency offering branding, website design, digital marketing and content across five divisions.'
         },
         { '@type': 'WebSite', '@id': websiteId, name: 'HIKE', url: homeUrl, inLanguage: 'en-IN', publisher: { '@id': organizationId } },
         {

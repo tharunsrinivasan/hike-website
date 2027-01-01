@@ -1,1 +1,1 @@
-globalThis.HIKE_CONTACT = {"email":"tharunsrinivasan.hike@gmail.com","endpoint":"","whatsapp":"919150519960"};
+globalThis.HIKE_CONTACT = {"email":"hikeintegratedagency@gmail.com","endpoint":"/api/enquiries","whatsapp":"919150519960"};

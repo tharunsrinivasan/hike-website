@@ -12,9 +12,9 @@ services:
       - key: HIKE_ALLOWED_ORIGINS
         value: https://hike.company,https://www.hike.company
       - key: HIKE_ENQUIRY_EMAIL
-        value: tharunsrinivasan.hike@gmail.com
+        value: hikeintegratedagency@gmail.com
       - key: HIKE_TEAM_EMAILS
-        value: tharunsrinivasan.hike@gmail.com
+        value: hikeintegratedagency@gmail.com
       - key: HIKE_RESEND_FROM
         value: HIKE Website <onboarding@resend.dev>
       - key: HIKE_MONGODB_DB

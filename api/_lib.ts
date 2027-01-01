@@ -23,7 +23,7 @@ interface RateLimitDocument {
   expiresAt: Date;
 }
 
-export const ENQUIRY_EMAIL = (process.env.HIKE_ENQUIRY_EMAIL || 'tharunsrinivasan.hike@gmail.com').trim();
+export const ENQUIRY_EMAIL = (process.env.HIKE_ENQUIRY_EMAIL || 'hikeintegratedagency@gmail.com').trim();
 export const TEAM_EMAILS = (process.env.HIKE_TEAM_EMAILS || ENQUIRY_EMAIL)
   .split(',')
   .map((item) => item.trim())
@@ -42,7 +42,6 @@ export const SERVICES = new Set([
   'digital-web',
   'marketing-growth',
   'social-content',
-  'advertising-experiences',
   'multiple'
 ]);
 

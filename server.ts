@@ -50,7 +50,7 @@ const ALLOWED_ORIGINS = new Set(
     .map((item) => item.trim().replace(/\/+$/, ''))
     .filter(Boolean)
 );
-const ENQUIRY_EMAIL = (process.env.HIKE_ENQUIRY_EMAIL || 'tharunsrinivasan.hike@gmail.com').trim();
+const ENQUIRY_EMAIL = (process.env.HIKE_ENQUIRY_EMAIL || 'hikeintegratedagency@gmail.com').trim();
 const TEAM_EMAILS = (process.env.HIKE_TEAM_EMAILS || ENQUIRY_EMAIL)
   .split(',')
   .map((item) => item.trim())
@@ -68,7 +68,6 @@ const SERVICES = new Set([
   'digital-web',
   'marketing-growth',
   'social-content',
-  'advertising-experiences',
   'multiple'
 ]);
 

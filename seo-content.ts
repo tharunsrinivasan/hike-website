@@ -6,11 +6,11 @@ export const siteLastModifiedLabel = '31 December 2026';
 export const homepageFaq: [question: string, answer: string][] = [
   [
     'What does HIKE do?',
-    'HIKE is an integrated creative agency that connects brand, design, web, marketing, content and experiences in one team. Its six divisions can cover brand identity, website design, digital marketing, social media management and advertising, so your business can work from one shared brief as it grows.'
+    'HIKE is an integrated creative agency that connects brand, design, web, marketing and content in one team. Its five divisions can cover brand identity, website design, digital marketing and social media management, so your business can work from one shared brief as it grows.'
   ],
   [
     'What services does HIKE offer?',
-    'HIKE provides six integrated services: Branding & Strategy, Creative & Design, Digital & Web, Marketing & Growth, Social Media & Content, and Advertising & Brand Experiences. Each has its own page explaining what it covers. Startups and established businesses can use one service or combine several around a shared goal.'
+    'HIKE provides five integrated services: Branding & Strategy, Creative & Design, Digital & Web, Marketing & Growth, and Social Media & Content. Each has its own page explaining what it covers. Startups and established businesses can use one service or combine several around a shared goal.'
   ],
   [
     'Can I hire HIKE for a single service?',
