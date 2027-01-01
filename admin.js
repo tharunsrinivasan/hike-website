@@ -68,6 +68,7 @@ function renderList() {
       try {
         const res = await fetch('/api/admin/enquiries/' + encodeURIComponent(enquiry.id), {
           method: 'PATCH',
+          credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ status: nextStatus })
         });
@@ -84,7 +85,7 @@ function renderList() {
     deleteBtn.addEventListener('click', async () => {
       deleteBtn.disabled = true;
       try {
-        const res = await fetch('/api/admin/enquiries/' + encodeURIComponent(enquiry.id), { method: 'DELETE' });
+        const res = await fetch('/api/admin/enquiries/' + encodeURIComponent(enquiry.id), { method: 'DELETE', credentials: 'include' });
         if (res.ok) await refresh();
       } finally {
         deleteBtn.disabled = false;
@@ -100,7 +101,7 @@ function renderList() {
 
 async function refresh() {
   try {
-    const response = await fetch('/api/admin/enquiries');
+    const response = await fetch('/api/admin/enquiries', { credentials: 'include' });
     if (response.status === 401) {
       login.hidden = false;
       inbox.hidden = true;
@@ -140,6 +141,7 @@ login.addEventListener('submit', async (event) => {
   try {
     const response = await fetch('/api/admin/login', {
       method: 'POST',
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password: login.elements.password.value })
     });
@@ -161,6 +163,7 @@ document.querySelector('#logout').addEventListener('click', async () => {
   try {
     const response = await fetch('/api/admin/logout', {
       method: 'POST',
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       body: '{}'
     });

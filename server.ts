@@ -1,4 +1,4 @@
-import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
@@ -43,6 +43,7 @@ function loadAdminPassword(): string {
 
 const ADMIN_PASSWORD = loadAdminPassword();
 const ADMIN_DIGEST = createHash('sha256').update(ADMIN_PASSWORD).digest();
+const SESSION_SECRET = (process.env.HIKE_SESSION_SECRET || ADMIN_PASSWORD).trim();
 const SECURE_COOKIE = process.env.HIKE_HTTPS === 'true' || Boolean(process.env.RENDER);
 const ALLOWED_ORIGINS = new Set(
   (process.env.HIKE_ALLOWED_ORIGINS || '')
@@ -84,9 +85,25 @@ const MIME_TYPES: Record<string, string> = {
   '.xml': 'application/xml; charset=utf-8'
 };
 
-const sessions = new Map<string, number>();
-const gateTokens = new Map<string, number>();
 const rateBuckets = new Map<string, number[]>();
+
+function signToken(purpose: 'gate' | 'session', ttlSeconds: number): string {
+  const exp = Math.floor(Date.now() / 1000) + ttlSeconds;
+  const payload = `${purpose}.${exp}`;
+  const sig = createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function verifyToken(token: string | undefined, purpose: 'gate' | 'session'): boolean {
+  if (!token) return false;
+  const parts = token.split('.');
+  if (parts.length !== 3 || parts[0] !== purpose) return false;
+  const exp = Number(parts[1]);
+  if (!Number.isFinite(exp) || exp <= Math.floor(Date.now() / 1000)) return false;
+  const expectedSig = createHmac('sha256', SESSION_SECRET).update(`${parts[0]}.${parts[1]}`).digest();
+  const actualSig = Buffer.from(parts[2]!, 'base64url');
+  return actualSig.length === expectedSig.length && timingSafeEqual(actualSig, expectedSig);
+}
 
 let mongoClient: MongoClient | null = null;
 let enquiriesCollection: Collection<EnquiryDocument> | null = null;
@@ -146,25 +163,11 @@ function parseCookies(header: string | undefined): Record<string, string> {
 }
 
 function isAuthenticated(req: IncomingMessage): boolean {
-  const token = parseCookies(req.headers.cookie).hike_admin;
-  if (!token) return false;
-  const expires = sessions.get(token);
-  if (!expires || expires <= Date.now()) {
-    sessions.delete(token);
-    return false;
-  }
-  return true;
+  return verifyToken(parseCookies(req.headers.cookie).hike_admin, 'session');
 }
 
 function hasAdminGate(req: IncomingMessage): boolean {
-  const token = parseCookies(req.headers.cookie).hike_admin_gate;
-  if (!token) return false;
-  const expires = gateTokens.get(token);
-  if (!expires || expires <= Date.now()) {
-    gateTokens.delete(token);
-    return false;
-  }
-  return true;
+  return verifyToken(parseCookies(req.headers.cookie).hike_admin_gate, 'gate');
 }
 
 function isOriginAllowed(origin: string): boolean {
@@ -377,12 +380,7 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
         sendJson(req, res, pathname, 404, { error: 'Not found.' });
         return;
       }
-      const now = Date.now();
-      for (const [token, exp] of gateTokens.entries()) {
-        if (exp <= now) gateTokens.delete(token);
-      }
-      const gateToken = randomBytes(32).toString('base64url');
-      gateTokens.set(gateToken, now + 8 * 3_600_000);
+      const gateToken = signToken('gate', 28800);
       const cookie = `hike_admin_gate=${gateToken}; ${cookieAttributes(req, 28800)}`;
       sendJson(req, res, pathname, 200, { url: '/insights-console' }, { 'Set-Cookie': cookie });
     } catch {
@@ -487,12 +485,7 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
         sendJson(req, res, pathname, 401, { error: 'Incorrect password.' });
         return;
       }
-      const now = Date.now();
-      for (const [token, exp] of sessions.entries()) {
-        if (exp <= now) sessions.delete(token);
-      }
-      const token = randomBytes(32).toString('base64url');
-      sessions.set(token, now + 8 * 3_600_000);
+      const token = signToken('session', 28800);
       const cookie = `hike_admin=${token}; ${cookieAttributes(req, 28800)}`;
       sendJson(req, res, pathname, 200, { ok: true }, { 'Set-Cookie': cookie });
     } catch {
@@ -506,8 +499,6 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
       sendJson(req, res, pathname, 403, { error: 'Origin rejected.' });
       return;
     }
-    const token = parseCookies(req.headers.cookie).hike_admin;
-    if (token) sessions.delete(token);
     sendJson(req, res, pathname, 200, { ok: true }, { 'Set-Cookie': `hike_admin=; ${cookieAttributes(req, 0)}` });
     return;
   }
