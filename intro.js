@@ -45,6 +45,12 @@
       window.addEventListener('resize', sizeArtwork);
     }
 
+    function finishIntro() {
+      root.classList.add('intro-static', 'intro-landing');
+      root.classList.remove('intro-playing', 'intro-active');
+      if (loadingStatus) loadingStatus.hidden = true;
+    }
+
     if (playOnEntry) {
       root.classList.add(reducedMotion.matches ? 'intro-static' : 'intro-playing');
 
@@ -52,30 +58,36 @@
         [...document.querySelectorAll('.intro-logo, .hero-photo')].map((image) => image.decode?.())
       );
       let timer;
+      let safetyTimer;
       const deadline = new Promise((resolve) => { timer = window.setTimeout(resolve, 800); });
+      let scrolledEarly = false;
       const earlyScroll = new Promise((resolve) => {
         const onFirstScroll = () => {
-          if (window.scrollY > 12) {
+          if (window.scrollY > 8) {
+            scrolledEarly = true;
             window.removeEventListener('scroll', onFirstScroll);
             resolve();
           }
         };
         window.addEventListener('scroll', onFirstScroll, { passive: true });
       });
+      safetyTimer = window.setTimeout(finishIntro, 2400);
       await Promise.race([
         Promise.all([Promise.race([imagesReady, deadline]), waitForMotion(strip)]),
         earlyScroll
       ]);
       window.clearTimeout(timer);
-      if (reducedMotion.matches) {
-        root.classList.add('intro-static');
-        root.classList.remove('intro-playing');
+      if (scrolledEarly || reducedMotion.matches) {
+        finishIntro();
+      } else {
+        root.classList.add('intro-landing');
+        await waitForMotion(track);
+        window.clearTimeout(safetyTimer);
+        finishIntro();
       }
-      root.classList.add('intro-landing');
-      await waitForMotion(track);
-      root.classList.remove('intro-active');
+      window.clearTimeout(safetyTimer);
     } else {
-      root.classList.add('intro-static', 'intro-landing');
+      finishIntro();
     }
 
     loadingStatus.hidden = true;
