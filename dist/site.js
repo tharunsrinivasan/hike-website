@@ -228,15 +228,18 @@ if (projectForm) {
   }
 }
 
-const footerCopy = document.querySelector('.footer-copy');
-if (footerCopy && location.pathname.replace(/\/+$/, '') === '/insights') {
+const footerCopyText = document.querySelector('.footer-copy p');
+if (footerCopyText && location.pathname.replace(/\/(?:index\.html)?$/, '') === '/insights') {
   let clicks = 0;
   let resetTimer = 0;
-  footerCopy.addEventListener('click', async (event) => {
+  footerCopyText.addEventListener('mousedown', (event) => {
+    if (event.detail > 1) event.preventDefault();
+  });
+  footerCopyText.addEventListener('click', async (event) => {
     clicks = event.detail >= 3 ? 3 : clicks + 1;
     window.clearTimeout(resetTimer);
     if (clicks < 3) {
-      resetTimer = window.setTimeout(() => { clicks = 0; }, 650);
+      resetTimer = window.setTimeout(() => { clicks = 0; }, 900);
       return;
     }
     clicks = 0;

@@ -324,7 +324,7 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
     }
     try {
       const body = await readJsonBody(req);
-      const source = typeof body.source === 'string' ? body.source.replace(/\/+$/, '') : '';
+      const source = typeof body.source === 'string' ? body.source.replace(/\/(?:index\.html)?$/, '') : '';
       if (source !== '/insights') {
         sendJson(res, pathname, 404, { error: 'Not found.' });
         return;
