@@ -20,8 +20,14 @@ const escape = (value: string): string => value.replace(/[&<>"']/g, (character) 
 const logo = '<a class="logo" href="/" aria-label="HIKE home"><img src="/assets/mark.svg" alt="" width="27" height="27"><img class="logo-wordmark" src="/assets/hike-logo-preloader.svg" alt="" width="96" height="50"></a>';
 const navLinks: [string, string][] = [
   ['/work/', 'Work'], ['/about/', 'About'], ['/approach/', 'Approach'],
-  ['/industries/', 'Industries'], ['/insights/', 'Insights']
+  ['/insights/', 'Insights']
 ];
+const footerLinks: [string, string][] = [
+  ['/about/', 'About'], ['/services/', 'Services'], ['/approach/', 'Approach'],
+  ['/work/', 'Work'], ['/insights/', 'Insights']
+];
+const footerLinksHtml = (active = activeNavigation): string => footerLinks.map(([href, label]) =>
+  `<a href="${href}"${href === active + '/' || href === active ? ' aria-current="page"' : ''}>${label}</a>`).join('');
 let activeNavigation = '';
 const serviceNavigation = (active = activeNavigation): string => `<details class="nav-dropdown"${active === '/services' ? ' data-active="true"' : ''}><summary${active === '/services' ? ' aria-current="page"' : ''}>Services</summary><div class="nav-submenu"><a href="/services/"${active === '/services' ? ' aria-current="page"' : ''}>All services</a>${divisions.map((division) => `<a href="/${division.id}/"${active === '/' + division.id ? ' aria-current="page"' : ''}>${escape(division.title)}</a>`).join('')}</div></details>`;
 const linksHtml = (active = activeNavigation): string => serviceNavigation(active) + navLinks.map(([href, label]) =>
@@ -70,7 +76,7 @@ function layout({ title, pageTitle, label, intro, body, service, active = '', pa
     <div class="shell detail-content">${body}</div>
     <div class="detail-cta"><div class="shell"><p>Every Step Forward Matters.</p><a class="button button-dark" href="${contactHref(service)}">Start your project</a></div></div>
   </main>
-  <footer class="footer"><div class="shell footer-inner">${logo}<nav class="footer-nav" aria-label="Footer navigation">${linksHtml()}<a href="${contactHref()}">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav><a class="social-link" href="${instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Follow HIKE on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="instagram-dot" cx="17.5" cy="6.5" r=".8"></circle></svg>Instagram <span aria-hidden="true">↗</span></a><a class="text-link" href="#top">Back to top</a></div><div class="shell footer-copy"><p>© 2027 HIKE. All rights reserved.</p></div></footer>
+  <footer class="footer"><div class="shell footer-inner">${logo}<nav class="footer-nav" aria-label="Footer navigation">${footerLinksHtml()}<a href="${contactHref()}">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav><a class="social-link" href="${instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Follow HIKE on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="instagram-dot" cx="17.5" cy="6.5" r=".8"></circle></svg>Instagram <span aria-hidden="true">↗</span></a><a class="text-link" href="#top">Back to top</a></div><div class="shell footer-copy"><p>© 2027 HIKE. All rights reserved.</p></div></footer>
 </body>
 </html>`;
 }
@@ -177,11 +183,6 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
       intro: 'We agree on the direction together and keep you involved from the first question through launch and beyond.',
       body: section('A clear path from brief to progress', '<ol><li><strong>Discover</strong> — Listen, ask questions and understand your business, audience and challenge.</li><li><strong>Strategise</strong> — Choose a direction, agree on priorities and define what progress should look like.</li><li><strong>Create</strong> — Explore ideas and test how they work where people will encounter them.</li><li><strong>Execute</strong> — Produce, launch and hand off work your team can use with confidence.</li><li><strong>Grow</strong> — Review what happened, learn from the evidence and decide what to improve next.</li></ol>') + section('Built around your brief', '<p>Start with one need or connect multiple divisions when the work calls for it. We keep decisions visible and shape the scope around what will move the project forward.</p>')
     }),
-    save('industries', {
-      title: 'Different starting points.', label: 'Who we work with', active: '/industries',
-      intro: 'The right first step depends on where your business is today. We tailor the team and scope to your stage, audience and goals.',
-      body: indexRows([['/contact/', 'Startups & entrepreneurs', 'Establish your identity, explain your offer and plan a market introduction.'], ['/contact/', 'Small businesses', 'Help people find you, understand your value and become customers.'], ['/contact/', 'Growing businesses', 'Connect brand, website and campaigns as you expand.'], ['/contact/', 'Established organisations', 'Refresh communications and build consistency across teams.'], ['/contact/', 'Product, service & personal brands', 'Build a story people can understand and carry across key experiences.']])
-    }),
     ...divisions.map((division, index) => save(division.id, {
       title: division.title,
       label: 'Services / Division ' + String(index + 1).padStart(2, '0'),
@@ -197,7 +198,7 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
         (division.example
           ? section('Related work', `<p><a class="text-link" href="/work-hike/">${escape(division.example[1])}</a> · In-house agency project</p>`)
           : section('Example application', paragraph(division.application ?? ''))) +
-        section('Frequently asked questions', division.faq.map(([question, answer]) => `<details class="capabilities"><summary>${escape(question)}</summary>${paragraph(answer)}</details>`).join('')) +
+        section('Frequently asked questions', division.faq.map(([question, answer]) => `<details class="capabilities" name="division-faq"><summary>${escape(question)}</summary>${paragraph(answer)}</details>`).join('')) +
         '<a class="text-link" href="/services/">All five divisions</a>'
     })),
     save('work', {

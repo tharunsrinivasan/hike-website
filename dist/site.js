@@ -63,6 +63,7 @@ if (projectForm) {
   const whatsappLink = projectForm.querySelector('#whatsapp-link');
   const preparedEmailLink = projectForm.querySelector('#prepared-email-link');
   const emailInput = projectForm.elements.email;
+  const countryCodeInput = projectForm.elements.countryCode;
   const phoneInput = projectForm.elements.phone;
   const nameInput = projectForm.elements.name;
   const businessInput = projectForm.elements.business;
@@ -180,7 +181,21 @@ if (projectForm) {
       event.preventDefault();
       if (submit.disabled) return;
       const data = Object.fromEntries([...new FormData(projectForm)].map(([key, value]) => [key, value.trim()]));
-      if (Object.values(data).some((value) => !value)) {
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailRegex.test(data.email || '')) {
+        formStatus.textContent = 'Please enter a valid email address.';
+        emailInput.focus();
+        return;
+      }
+      const digits = (data.phone || '').replace(/\D/g, '');
+      if (digits.length < 6 || digits.length > 15) {
+        formStatus.textContent = 'Please enter a valid phone number.';
+        phoneInput.focus();
+        return;
+      }
+      data.phone = `${countryCodeInput ? countryCodeInput.value : ''} ${data.phone}`.trim();
+      delete data.countryCode;
+      if (!data.name || !data.business || !data.service || !data.project) {
         formStatus.textContent = 'Please complete each field.';
         return;
       }
@@ -228,8 +243,9 @@ if (projectForm) {
   }
 }
 
+const serviceList = document.querySelector('.service-list');
 const serviceItems = [...document.querySelectorAll('.service-list details[name="division"]')];
-if (serviceItems.length && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+if (serviceList && serviceItems.length && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
   let hoverTimer = 0;
   serviceItems.forEach((detail) => {
     detail.addEventListener('pointerenter', () => {
@@ -238,6 +254,10 @@ if (serviceItems.length && window.matchMedia('(hover: hover) and (pointer: fine)
         if (!detail.open) detail.open = true;
       }, 45);
     });
+  });
+  serviceList.addEventListener('pointerleave', () => {
+    window.clearTimeout(hoverTimer);
+    serviceItems.forEach((detail) => { detail.open = false; });
   });
 }
 

@@ -269,8 +269,26 @@
             <div class="email-details" id="email-details" hidden>
               <p class="contact-prompt">Where can we reach you?</p>
               <div class="field-row">
-                <label for="enquiry-email">Email<input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="254"></label>
-                <label for="enquiry-phone">Phone number<input id="enquiry-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9() .-]{7,24}" maxlength="24" title="Enter a phone number with country code; +, spaces and hyphens are allowed."></label>
+                <label for="enquiry-email">Email<input id="enquiry-email" name="email" type="email" autocomplete="email" maxlength="254" pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$" title="Enter a valid email address (e.g. name@company.com)"></label>
+                <div class="phone-input-group">
+                  <label for="enquiry-phone">Phone number</label>
+                  <div class="phone-row">
+                    <select id="enquiry-country-code" name="countryCode" aria-label="Country code">
+                      <option value="+91" selected>+91 (IN)</option>
+                      <option value="+1">+1 (US/CA)</option>
+                      <option value="+44">+44 (UK)</option>
+                      <option value="+971">+971 (UAE)</option>
+                      <option value="+65">+65 (SG)</option>
+                      <option value="+61">+61 (AU)</option>
+                      <option value="+49">+49 (DE)</option>
+                      <option value="+33">+33 (FR)</option>
+                      <option value="+81">+81 (JP)</option>
+                      <option value="+60">+60 (MY)</option>
+                      <option value="+966">+966 (SA)</option>
+                    </select>
+                    <input id="enquiry-phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel" pattern="[0-9() .-]{6,18}" maxlength="18" placeholder="98765 43210" title="Enter a valid phone number (6–18 digits).">
+                  </div>
+                </div>
               </div>
               <button class="button button-dark" type="submit" disabled>Send enquiry</button>
               <button class="text-link contact-back" id="email-back" type="button">Back to contact options</button>
@@ -290,7 +308,7 @@
   <footer class="footer">
     <div class="shell footer-inner">
       <div><a class="logo" href="#top" aria-label="HIKE home"><img src="assets/mark.svg" alt="" width="27" height="27"><img class="logo-wordmark" src="assets/hike-logo-preloader.svg" alt="" width="96" height="50"></a><p>Integrated Creative Agency</p><!-- Last updated: here --></div>
-      <nav class="footer-nav" aria-label="Footer navigation"><a href="/about/">About</a><a href="/services/">Services</a><a href="/approach/">Approach</a><a href="/work/">Work</a><a href="/industries/">Industries</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav>
+      <nav class="footer-nav" aria-label="Footer navigation"><a href="/about/">About</a><a href="/services/">Services</a><a href="/approach/">Approach</a><a href="/work/">Work</a><a href="/insights/">Insights</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav>
       <a class="text-link" href="#top">Back to top</a>
     </div>
     <div class="shell footer-copy"><p>© 2027 HIKE. All rights reserved.</p></div>

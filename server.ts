@@ -533,13 +533,10 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
       return;
     }
 
-    const emailParts = data.email.split('@');
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const selectedDivisions = data.service.split(',').map((s) => s.trim()).filter(Boolean);
     if (
-      emailParts.length !== 2 ||
-      !emailParts[0] ||
-      !emailParts[1]?.includes('.') ||
-      /\s/.test(data.email) ||
+      !emailRegex.test(data.email) ||
       selectedDivisions.length === 0 ||
       !selectedDivisions.every((s) => SERVICES.has(s))
     ) {
