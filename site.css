@@ -124,7 +124,7 @@ section[id] { scroll-margin-top: 96px; }
 .contact input, .contact select, .contact textarea { width: 100%; min-width: 0; border: 1px solid var(--control-line); color: var(--ink); background: var(--paper); padding: 12px 14px; border-radius: 8px; }
 .phone-input-group { display: grid; gap: 6px; width: 100%; }
 .phone-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; width: 100%; }
-#enquiry-country-code { width: auto; min-width: 112px; padding-inline: 10px; }
+#enquiry-country-code { width: 150px; max-width: 44vw; padding-inline: 10px; text-overflow: ellipsis; }
 .contact textarea { resize: vertical; min-height: 90px; }
 .field-row { display: grid; width: 100%; grid-template-columns: 1fr 1fr; gap: 13px; }
 .contact-prompt { width: 100%; margin: 8px 0 0; font-size: 1.05rem; font-weight: 700; }

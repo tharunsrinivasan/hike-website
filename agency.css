@@ -323,8 +323,8 @@
 .summit.in-view > img { animation: summit-drift 20s ease-in-out infinite alternate; }
 @keyframes summit-drift { to { transform: scale(1.13) translateY(-2%); } }
 
-.contact :is(input, textarea, select) { transition: background-color .2s, box-shadow .2s; }
-.contact :is(input, textarea, select):focus { background: var(--field-focus); box-shadow: 3px 3px 0 var(--ink); outline-offset: 4px; }
+.contact :is(input, textarea, select) { transition: background-color .2s, border-color .2s, box-shadow .2s; }
+.contact :is(input, textarea, select):focus { background: var(--field-focus); border-color: var(--orange); box-shadow: 0 0 0 3px rgb(231 187 88 / .22); outline: none; }
 .contact button:disabled { cursor: wait; opacity: .7; }
 .contact-address { overflow-wrap: anywhere; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 28px; padding-block: 32px; }
