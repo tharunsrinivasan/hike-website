@@ -1,4 +1,4 @@
-:root { --intro-duration: 1.45s; --intro-handoff: .38s; }
+:root { --intro-duration: 2.05s; --intro-handoff: .52s; }
 body { position: relative; }
 .header, #main, .footer { position: relative; z-index: 1; }
 

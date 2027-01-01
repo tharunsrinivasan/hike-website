@@ -59,7 +59,7 @@
       );
       let timer;
       let safetyTimer;
-      const deadline = new Promise((resolve) => { timer = window.setTimeout(resolve, 800); });
+      const deadline = new Promise((resolve) => { timer = window.setTimeout(resolve, 1100); });
       let scrolledEarly = false;
       const earlyScroll = new Promise((resolve) => {
         const onFirstScroll = () => {
@@ -71,7 +71,7 @@
         };
         window.addEventListener('scroll', onFirstScroll, { passive: true });
       });
-      safetyTimer = window.setTimeout(finishIntro, 2400);
+      safetyTimer = window.setTimeout(finishIntro, 2900);
       await Promise.race([
         Promise.all([Promise.race([imagesReady, deadline]), waitForMotion(strip)]),
         earlyScroll

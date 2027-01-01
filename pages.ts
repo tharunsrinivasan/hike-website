@@ -87,9 +87,20 @@ function indexRows(entries: [string, string, string][]): string {
   ).join('') + '</div>';
 }
 
-function projectCard(title: string, category: string, href: string, image: string, alt: string, description: string, external = true): string {
+function projectCard(
+  title: string,
+  category: string,
+  href: string,
+  image: string,
+  alt: string,
+  description: string,
+  tags: string[],
+  external = true
+): string {
   const target = external ? ' target="_blank" rel="noopener noreferrer"' : '';
-  return `<article class="portfolio-entry"><a class="portfolio-media" href="${escape(href)}"${target} data-media aria-label="View ${escape(title)}"><img src="${escape(image)}" alt="${escape(alt)}" width="1600" height="728" loading="lazy" decoding="async"></a><small>${escape(category)}</small><h2><a href="${escape(href)}"${target}>${escape(title)}</a></h2><p>${escape(description)}</p><a class="text-link" href="${escape(href)}"${target}>Visit website <span aria-hidden="true">↗</span></a></article>`;
+  const cta = external ? 'Visit website <span aria-hidden="true">↗</span>' : 'Read case study <span aria-hidden="true">→</span>';
+  const tagsHtml = `<ul class="portfolio-tags">${tags.map((t) => `<li>${escape(t)}</li>`).join('')}</ul>`;
+  return `<article class="portfolio-entry"><a class="portfolio-media" href="${escape(href)}"${target} data-media aria-label="View ${escape(title)}"><img src="${escape(image)}" alt="${escape(alt)}" width="1600" height="728" loading="lazy" decoding="async"></a><small>${escape(category)}</small><h2><a href="${escape(href)}"${target}>${escape(title)}</a></h2><p>${escape(description)}</p>${tagsHtml}<a class="text-link" href="${escape(href)}"${target}>${cta}</a></article>`;
 }
 
 export async function writeDivisionPages(outputDir: string): Promise<void> {
@@ -202,9 +213,29 @@ export async function writeDivisionPages(outputDir: string): Promise<void> {
         '<a class="text-link" href="/services/">All five divisions</a>'
     })),
     save('work', {
-      title: 'VITSION Movie Makers Club website', label: 'Work', active: '/work',
-      intro: 'A cinematic home for VIT Chennai’s filmmaking community, bringing films, events and members into view.',
-      body: '<div class="portfolio-index portfolio-index-single">' + projectCard('VITSION Movie Makers Club', 'Film · Student community', 'https://vitsionvitc.in/', '/assets/work-vitsion.webp', 'VITSION Movie Makers Club website with navigation for films, events, gallery and team.', 'A digital home for student filmmakers to share films, gather for events and grow their creative community.') + '</div>'
+      title: 'Selected work', label: 'Portfolio', active: '/work',
+      intro: 'Client builds and in-house explorations across web design, visual identity, and digital storytelling.',
+      body: '<div class="portfolio-index">' +
+        projectCard(
+          'VITSION Movie Makers Club',
+          'Client · Film & Student Community',
+          'https://vitsionvitc.in/',
+          '/assets/work-vitsion.webp',
+          'VITSION Movie Makers Club website with navigation for films, events, gallery and team.',
+          'A cinematic digital home for VIT Chennai’s filmmaking community, bringing films, screening events, and team profiles into one responsive experience.',
+          ['Website Design', 'Responsive Build', 'Film Archive']
+        ) +
+        projectCard(
+          'HIKE Field Notes',
+          'In-house · Agency Identity & Web',
+          '/work-hike/',
+          '/assets/ridgeline-1024.webp',
+          'Black-and-white alpine ridgeline behind the HIKE wordmark.',
+          'HIKE’s own digital identity and integrated agency platform pairing alpine photography, expressive typography, and custom motion.',
+          ['Brand Identity', 'UI/UX Design', 'Motion System'],
+          false
+        ) +
+      '</div>'
     }),
     save('work-hike', {
       title: 'HIKE Field Notes: an in-house identity and website', label: 'Work / In-house project',
