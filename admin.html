@@ -7,35 +7,63 @@
   <meta name="theme-color" content="#111827">
   <title>Enquiries | HIKE Admin</title>
   <script src="/theme.js"></script>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/agency.css">
   <link rel="stylesheet" href="/theme.css">
   <script src="/admin.js" defer></script>
 </head>
-<body>
-  <main class="shell section">
-    <div class="section-heading">
-      <p class="eyebrow"><span class="dash"></span> HIKE / Admin</p>
-      <h1>Project enquiries</h1>
+<body class="admin-page">
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="logo" href="/" aria-label="HIKE home">
+        <img src="/assets/mark.svg" alt="" width="27" height="27">
+        <img class="logo-wordmark" src="/assets/hike-logo-preloader.svg" alt="" width="96" height="50">
+      </a>
+      <div class="header-actions">
+        <a class="text-link" href="/">Back to site</a>
+        <button class="button button-outline" id="logout" type="button" hidden>Sign out</button>
+      </div>
     </div>
-    <form id="login" class="admin-login">
+  </header>
+  <main class="shell section admin-main">
+    <div class="admin-head">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="dash"></span> HIKE / Admin Console</p>
+        <h1>Project enquiries</h1>
+      </div>
+      <p class="admin-status-pill" id="admin-status" role="status"></p>
+    </div>
+
+    <form id="login" class="admin-login admin-panel">
+      <p class="admin-login-intro">Sign in to view Contact Us submissions, track Resend notifications, and manage enquiry status.</p>
       <label>Admin password <input type="password" name="password" autocomplete="current-password" required></label>
       <button class="button button-dark" type="submit">Sign in</button>
     </form>
-    <p id="admin-status" role="status"></p>
+
     <div id="inbox" hidden>
+      <div class="admin-stats" aria-label="Enquiry summary">
+        <div class="admin-stat"><small>Total enquiries</small><strong id="stat-total">0</strong></div>
+        <div class="admin-stat admin-stat-accent"><small>New</small><strong id="stat-new">0</strong></div>
+        <div class="admin-stat"><small>Reviewed</small><strong id="stat-reviewed">0</strong></div>
+      </div>
+
       <div class="admin-toolbar">
-        <div class="actions">
-          <button class="button button-outline" id="refresh" type="button">Refresh inbox</button>
-          <button class="button button-outline" id="logout" type="button">Sign out</button>
+        <div class="admin-search-wrap">
+          <label class="visually-hidden" for="admin-search">Search enquiries</label>
+          <input id="admin-search" class="admin-search" type="search" placeholder="Search by name, business, email, service, or brief…">
         </div>
-        <div class="admin-filters" role="group" aria-label="Filter enquiries by status">
-          <button class="button button-outline" type="button" data-filter="all" aria-pressed="true">All</button>
-          <button class="button button-outline" type="button" data-filter="new" aria-pressed="false">New</button>
-          <button class="button button-outline" type="button" data-filter="reviewed" aria-pressed="false">Reviewed</button>
+        <div class="admin-toolbar-right">
+          <div class="admin-filters" role="group" aria-label="Filter enquiries by status">
+            <button class="button button-outline" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="button button-outline" type="button" data-filter="new" aria-pressed="false">New</button>
+            <button class="button button-outline" type="button" data-filter="reviewed" aria-pressed="false">Reviewed</button>
+          </div>
+          <button class="button button-dark" id="refresh" type="button">Refresh</button>
         </div>
       </div>
-      <div id="enquiries"></div>
+
+      <div id="enquiries" class="admin-list"></div>
     </div>
   </main>
 </body>

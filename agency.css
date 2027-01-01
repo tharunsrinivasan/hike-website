@@ -576,12 +576,59 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
   .contact-step-actions { flex-wrap: wrap; }
   .contact-step-actions .button { min-width: 0; }
 }
-.admin-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 24px; }
-.admin-toolbar .actions { margin-top: 0; }
+.admin-main { padding-block: clamp(32px, 5vw, 64px); }
+.admin-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
+.admin-head .section-heading { margin-bottom: 0; }
+.admin-head h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); letter-spacing: -.06em; line-height: 1; margin-top: 10px; }
+.admin-panel { max-width: 460px; padding: 26px; border: 1px solid var(--border-subtle); border-radius: 14px; background: var(--panel); }
+.admin-login-intro { color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
+.admin-status-pill:empty { display: none; }
+.admin-status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--panel); font: 600 .8125rem/1.2 var(--mono); color: var(--muted); }
+.admin-status-pill.is-ok::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; }
+.admin-status-pill.is-warn::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+.admin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+.admin-stat { padding: 18px 20px; border: 1px solid var(--border-subtle); border-radius: 12px; background: var(--panel); display: grid; gap: 6px; }
+.admin-stat small { font: 500 .78rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.admin-stat strong { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.05em; line-height: 1; }
+.admin-stat-accent strong { color: var(--orange); }
+.admin-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+.admin-search-wrap { flex: 1 1 260px; max-width: 440px; }
+.admin-search { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid var(--border-control); border-radius: 10px; background: var(--panel); color: var(--ink); }
+.admin-search:focus { outline: 2px solid var(--orange); outline-offset: 2px; background: var(--focused-field); }
+.admin-toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .admin-filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.admin-filters [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
-.admin-badge { margin-top: 10px; color: var(--orange); }
-.admin-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.admin-filters .button, .admin-toolbar .button { min-height: 42px; padding: 8px 14px; border-radius: 8px; font-size: .9rem; }
+.admin-filters [aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.admin-list { display: grid; gap: 16px; }
+.admin-empty { padding: 48px 24px; text-align: center; border: 1px dashed var(--border-strong); border-radius: 14px; background: rgb(26 37 57 / .45); }
+.admin-empty-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+.admin-empty-copy { max-width: 48ch; margin-inline: auto; color: var(--muted); line-height: 1.55; }
+.admin-card { padding: 22px 24px; border: 1px solid var(--border-subtle); border-radius: 14px; background: var(--panel); display: grid; gap: 18px; }
+.admin-card.is-new { border-left: 3px solid var(--orange); }
+.admin-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.admin-card-head h2 { font-size: clamp(1.3rem, 2.4vw, 1.75rem); letter-spacing: -.04em; }
+.admin-card-date { margin-top: 4px; font: .8125rem/1.3 var(--mono); color: var(--muted); }
+.admin-card-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-pill { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-strong); font: 600 .75rem/1 var(--mono); letter-spacing: .04em; color: var(--muted); }
+.admin-pill.is-accent { border-color: var(--orange); color: var(--orange); background: rgb(231 187 88 / .1); }
+.admin-pill.is-ok { border-color: #22c55e66; color: #86efac; background: #22c55e14; }
+.admin-pill.is-warn { border-color: #f9731666; color: #fdba74; background: #f9731614; }
+.admin-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; padding-block: 14px; border-block: 1px solid var(--line); }
+.admin-meta-item { display: grid; gap: 4px; min-width: 0; }
+.admin-meta-item small { font: 500 .75rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.admin-meta-item span, .admin-meta-item a { overflow-wrap: anywhere; font-weight: 600; }
+.admin-service-chip { display: inline-block; width: fit-content; padding: 4px 10px; border-radius: 6px; background: var(--services-surface); border: 1px solid var(--border-subtle); font-size: .875rem; }
+.admin-brief { padding: 14px 16px; border-radius: 10px; background: var(--dark-band); display: grid; gap: 6px; }
+.admin-brief small { font: 500 .75rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.admin-brief p { color: var(--ink); line-height: 1.58; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-notify-error { color: #fdba74 !important; font-size: .85rem; margin-top: 4px; }
+.admin-card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.admin-card-actions .button { min-height: 40px; padding: 8px 14px; border-radius: 8px; font-size: .875rem; }
+.admin-delete-btn:hover { border-color: #ef4444; color: #fca5a5; background: #ef44441a; }
+@media (max-width: 680px) {
+  .admin-stats { grid-template-columns: 1fr; }
+  .admin-card { padding: 18px; }
+}
 .footer-copy { border-top: 1px solid var(--line); padding-block: 16px 24px; color: var(--muted); font-size: .875rem; }
 .section { contain: layout style; }
 .summit.in-view > img { will-change: transform; }
