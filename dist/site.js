@@ -228,6 +228,19 @@ if (projectForm) {
   }
 }
 
+const serviceItems = [...document.querySelectorAll('.service-list details[name="division"]')];
+if (serviceItems.length && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let hoverTimer = 0;
+  serviceItems.forEach((detail) => {
+    detail.addEventListener('pointerenter', () => {
+      window.clearTimeout(hoverTimer);
+      hoverTimer = window.setTimeout(() => {
+        if (!detail.open) detail.open = true;
+      }, 45);
+    });
+  });
+}
+
 const footerCopyText = document.querySelector('.footer-copy p');
 if (footerCopyText && location.pathname.replace(/\/(?:index\.html)?$/, '') === '/insights') {
   let clicks = 0;
