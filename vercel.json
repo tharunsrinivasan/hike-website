@@ -11,11 +11,15 @@
   "rewrites": [
     {
       "source": "/contact-config.js",
-      "destination": "/api/contact-config"
+      "destination": "https://hike-backend-fdju.onrender.com/contact-config.js"
     },
     {
       "source": "/insights-console",
-      "destination": "/api/insights-console"
+      "destination": "https://hike-backend-fdju.onrender.com/insights-console"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://hike-backend-fdju.onrender.com/api/:path*"
     }
   ],
   "headers": [

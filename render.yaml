@@ -10,7 +10,7 @@ services:
       - key: HIKE_HTTPS
         value: "true"
       - key: HIKE_ALLOWED_ORIGINS
-        value: https://hike.company,https://www.hike.company
+        value: https://hike.company,https://www.hike.company,https://*.vercel.app
       - key: HIKE_ENQUIRY_EMAIL
         value: hikeintegratedagency@gmail.com
       - key: HIKE_TEAM_EMAILS
