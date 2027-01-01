@@ -63,7 +63,7 @@
   animation-timing-function: ease-out;
 }
 
-.header { position: relative; z-index: 2; }
+.header { position: sticky; top: 0; z-index: 40; }
 .header-actions { display: flex; align-items: center; gap: 9px; }
 
 :focus-visible { outline-color: var(--focus-ring); }

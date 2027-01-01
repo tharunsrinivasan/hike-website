@@ -1,5 +1,4 @@
-:root { --intro-duration: 1.95s; --intro-handoff: .4s; }
-html.intro-active { overflow: hidden; }
+:root { --intro-duration: 1.45s; --intro-handoff: .38s; }
 body { position: relative; }
 .header, #main, .footer { position: relative; z-index: 1; }
 
@@ -25,8 +24,8 @@ body { position: relative; }
   transition: opacity var(--intro-handoff) ease;
 }
 .intro-active:not(.intro-landing) .site-intro::before { opacity: 1; transition: none; }
-.intro-active:not(.intro-landing) :is(.header, #main, .footer, .skip) { visibility: hidden; opacity: 0; }
-.intro-active.intro-landing :is(.header, #main, .footer) {
+.intro-active:not(.intro-landing) :is(#main, .footer) { opacity: .06; }
+.intro-active.intro-landing :is(#main, .footer) {
   transition: opacity var(--intro-handoff) ease;
   opacity: 1;
 }

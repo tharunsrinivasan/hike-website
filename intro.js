@@ -46,7 +46,6 @@
     }
 
     if (playOnEntry) {
-      page.forEach((element) => { element.inert = true; });
       root.classList.add(reducedMotion.matches ? 'intro-static' : 'intro-playing');
 
       const imagesReady = Promise.allSettled(
@@ -54,7 +53,19 @@
       );
       let timer;
       const deadline = new Promise((resolve) => { timer = window.setTimeout(resolve, 800); });
-      await Promise.all([Promise.race([imagesReady, deadline]), waitForMotion(strip)]);
+      const earlyScroll = new Promise((resolve) => {
+        const onFirstScroll = () => {
+          if (window.scrollY > 12) {
+            window.removeEventListener('scroll', onFirstScroll);
+            resolve();
+          }
+        };
+        window.addEventListener('scroll', onFirstScroll, { passive: true });
+      });
+      await Promise.race([
+        Promise.all([Promise.race([imagesReady, deadline]), waitForMotion(strip)]),
+        earlyScroll
+      ]);
       window.clearTimeout(timer);
       if (reducedMotion.matches) {
         root.classList.add('intro-static');
@@ -62,7 +73,6 @@
       }
       root.classList.add('intro-landing');
       await waitForMotion(track);
-      page.forEach((element) => { element.inert = false; });
       root.classList.remove('intro-active');
     } else {
       root.classList.add('intro-static', 'intro-landing');

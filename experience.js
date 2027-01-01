@@ -18,7 +18,7 @@
 
     function paintColorLayer() {
       if (!photo.naturalWidth) return;
-      ratio = Math.min(window.devicePixelRatio || 1, 2);
+      ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       reveal.width = colorLayer.width = Math.max(1, Math.round(hero.clientWidth * ratio));
       reveal.height = colorLayer.height = Math.max(1, Math.round(hero.clientHeight * ratio));
       const scale = Math.max(colorLayer.width / photo.naturalWidth, colorLayer.height / photo.naturalHeight);

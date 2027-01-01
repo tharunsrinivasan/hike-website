@@ -10,20 +10,49 @@
     image.addEventListener('error', finish, { once: true });
   });
 
+  const header = document.querySelector('.header');
+  if (header) {
+    let headerFrame = 0;
+    const syncHeader = () => {
+      headerFrame = 0;
+      header.classList.toggle('is-scrolled', window.scrollY > 14);
+    };
+    window.addEventListener('scroll', () => {
+      if (!headerFrame) headerFrame = requestAnimationFrame(syncHeader);
+    }, { passive: true });
+    syncHeader();
+  }
+
   if ('IntersectionObserver' in window) {
-    const reveals = new IntersectionObserver((entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) return;
-        reveals.unobserve(target);
-        if (!reducedMotion.matches) {
-          target.animate([
-            { clipPath: 'inset(0 0 100% 0)', transform: 'translateY(13px)' },
-            { clipPath: 'inset(0 0 -10% 0)', transform: 'translateY(0)' }
-          ], { duration: 670, easing: 'cubic-bezier(.22,.8,.22,1)' });
+    const revealTargets = [
+      ...document.querySelectorAll('[data-reveal]'),
+      ...document.querySelectorAll('.prose, .service-list details, .trail li, .business-types li, .principles article, .editorial-index a, .project, .portfolio-entry, .detail-block')
+    ];
+
+    if (!reducedMotion.matches && revealTargets.length) {
+      const siblingIndex = new Map();
+      const reveals = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return;
+          reveals.unobserve(target);
+          target.classList.add('is-revealed');
+        });
+      }, { rootMargin: '0px 0px -5% 0px', threshold: 0.04 });
+
+      revealTargets.forEach((target) => {
+        const parent = target.parentElement;
+        const idx = siblingIndex.get(parent) ?? 0;
+        siblingIndex.set(parent, idx + 1);
+        const delay = Math.min(idx, 4) * 48;
+        if (delay) target.style.setProperty('--reveal-delay', delay + 'ms');
+        target.classList.add('reveal-ready');
+        if (target.getBoundingClientRect().top < window.innerHeight * 0.92) {
+          requestAnimationFrame(() => target.classList.add('is-revealed'));
+        } else {
+          reveals.observe(target);
         }
       });
-    }, { threshold: .1 });
-    document.querySelectorAll('[data-reveal]').forEach((target) => reveals.observe(target));
+    }
 
     const summit = document.querySelector('.summit');
     if (summit) {
