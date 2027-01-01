@@ -516,7 +516,7 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
       return;
     }
 
-    const limits: Record<string, number> = { name: 100, email: 254, business: 150, service: 64, project: 1000 };
+    const limits: Record<string, number> = { name: 100, email: 254, business: 150, service: 200, project: 1000 };
     const data: Record<string, string> = {};
     for (const [field, maxLen] of Object.entries(limits)) {
       const val = body[field];
@@ -534,10 +534,19 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
     }
 
     const emailParts = data.email.split('@');
-    if (emailParts.length !== 2 || !emailParts[0] || !emailParts[1]?.includes('.') || /\s/.test(data.email) || !SERVICES.has(data.service)) {
+    const selectedDivisions = data.service.split(',').map((s) => s.trim()).filter(Boolean);
+    if (
+      emailParts.length !== 2 ||
+      !emailParts[0] ||
+      !emailParts[1]?.includes('.') ||
+      /\s/.test(data.email) ||
+      selectedDivisions.length === 0 ||
+      !selectedDivisions.every((s) => SERVICES.has(s))
+    ) {
       sendJson(req, res, pathname, 400, { error: 'Invalid email or service.' });
       return;
     }
+    data.service = selectedDivisions.join(',');
 
     const submissionId = typeof req.headers['idempotency-key'] === 'string' ? req.headers['idempotency-key'].trim() : '';
     if (submissionId.length < 16 || submissionId.length > 80 || !/^[a-zA-Z0-9-]+$/.test(submissionId)) {

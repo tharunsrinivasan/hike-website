@@ -118,8 +118,15 @@ function renderList() {
       phoneLink.href = 'tel:' + enquiry.phone;
       addMeta('Phone', phoneLink);
     }
-    const serviceChip = el('span', 'admin-service-chip', SERVICE_LABELS[enquiry.service] || enquiry.service);
-    addMeta('Division', serviceChip);
+    const chipsWrap = el('div', 'admin-service-chips');
+    String(enquiry.service || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .forEach((slug) => {
+        chipsWrap.append(el('span', 'admin-service-chip', SERVICE_LABELS[slug] || slug));
+      });
+    addMeta('Division', chipsWrap);
 
     const brief = el('div', 'admin-brief');
     brief.append(el('small', undefined, 'Project brief'), el('p', undefined, enquiry.project));

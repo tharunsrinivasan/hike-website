@@ -617,6 +617,7 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
 .admin-meta-item { display: grid; gap: 4px; min-width: 0; }
 .admin-meta-item small { font: 500 .75rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .admin-meta-item span, .admin-meta-item a { overflow-wrap: anywhere; font-weight: 600; }
+.admin-service-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .admin-service-chip { display: inline-block; width: fit-content; padding: 4px 10px; border-radius: 6px; background: var(--services-surface); border: 1px solid var(--border-subtle); font-size: .875rem; }
 .admin-brief { padding: 14px 16px; border-radius: 10px; background: var(--dark-band); display: grid; gap: 6px; }
 .admin-brief small { font: 500 .75rem/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
