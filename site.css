@@ -58,25 +58,27 @@ section[id] { scroll-margin-top: 96px; }
 .discipline-band {
   overflow: hidden;
   border-block: 1px solid var(--line);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
 .discipline-track {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: discipline-film 22s linear infinite;
+  animation: discipline-film 20s linear infinite;
 }
 .discipline-group {
   display: flex;
   flex-shrink: 0;
+  min-width: 100vw;
   align-items: center;
-  gap: clamp(26vw, 38vw, 46vw);
-  padding-block: clamp(18px, 2.8vw, 28px);
-  padding-inline-end: clamp(26vw, 38vw, 46vw);
+  justify-content: space-between;
+  gap: clamp(14px, 2.5vw, 40px);
+  padding-block: 20px;
+  padding-inline: clamp(24px, 4.5vw, 68px);
 }
-.discipline-group span { font-size: clamp(2rem, 5.2vw, 4.25rem); font-weight: 700; letter-spacing: -.05em; white-space: nowrap; }
-.discipline-group i { font-style: normal; color: var(--orange); font-size: clamp(1.25rem, 2.8vw, 2.25rem); }
+.discipline-group span { font-size: clamp(1.15rem, 2.3vw, 2.25rem); font-weight: 600; letter-spacing: -.045em; white-space: nowrap; }
+.discipline-group i { font-style: normal; color: var(--orange); font-size: clamp(.85rem, 1.5vw, 1.35rem); }
 @keyframes discipline-film {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-50%, 0, 0); }
@@ -165,13 +167,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .work-grid, .services-grid, .contact-grid { grid-template-columns: 1fr; }
   .actions { margin-top: 20px; }
   .discipline-band {
-    mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
   }
-  .discipline-track { animation-duration: 16s; }
-  .discipline-group { padding-block: 16px; gap: 36vw; padding-inline-end: 36vw; }
-  .discipline-group span { font-size: clamp(1.75rem, 9vw, 2.5rem); }
-  .discipline-group i { font-size: 1.15rem; }
+  .discipline-track { animation-duration: 14s; }
+  .discipline-group { padding-block: 15px; gap: 12px; padding-inline: 16px; }
+  .discipline-group span { font-size: clamp(.92rem, 3.8vw, 1.25rem); }
+  .discipline-group i { font-size: .75rem; }
   .work-heading { display: block; }
   .work-heading h2 { font-size: clamp(2.4rem, 11.5vw, 4rem); }
   .project-meta { align-items: flex-start; gap: 8px; }
