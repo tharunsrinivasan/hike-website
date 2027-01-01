@@ -3,11 +3,6 @@
   "buildCommand": "node build.ts",
   "outputDirectory": "dist",
   "cleanUrls": true,
-  "functions": {
-    "api/insights-console.ts": {
-      "includeFiles": "{admin.html,dist/404.html}"
-    }
-  },
   "rewrites": [
     {
       "source": "/contact-config.js",
