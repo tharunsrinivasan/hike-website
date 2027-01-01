@@ -43,7 +43,13 @@ function loadAdminPassword(): string {
 
 const ADMIN_PASSWORD = loadAdminPassword();
 const ADMIN_DIGEST = createHash('sha256').update(ADMIN_PASSWORD).digest();
-const SECURE_COOKIE = process.env.HIKE_HTTPS === 'true';
+const SECURE_COOKIE = process.env.HIKE_HTTPS === 'true' || Boolean(process.env.RENDER);
+const ALLOWED_ORIGINS = new Set(
+  (process.env.HIKE_ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((item) => item.trim().replace(/\/+$/, ''))
+    .filter(Boolean)
+);
 const ENQUIRY_EMAIL = (process.env.HIKE_ENQUIRY_EMAIL || 'tharunsrinivasan.hike@gmail.com').trim();
 const TEAM_EMAILS = (process.env.HIKE_TEAM_EMAILS || ENQUIRY_EMAIL)
   .split(',')
@@ -54,7 +60,7 @@ const RESEND_FROM = (process.env.HIKE_RESEND_FROM || 'HIKE Website <onboarding@r
 const MONGODB_URI = (process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017').trim();
 const MONGODB_DB = (process.env.HIKE_MONGODB_DB || 'hike').trim();
 const PORT = Number(process.env.PORT || '8765');
-const BIND_HOST = (process.env.HIKE_BIND || '127.0.0.1').trim();
+const BIND_HOST = (process.env.HIKE_BIND || (process.env.RENDER ? '0.0.0.0' : '127.0.0.1')).trim();
 
 const SERVICES = new Set([
   'branding-strategy',
@@ -162,14 +168,44 @@ function hasAdminGate(req: IncomingMessage): boolean {
   return true;
 }
 
+function isOriginAllowed(origin: string): boolean {
+  const normalized = origin.replace(/\/+$/, '');
+  if (ALLOWED_ORIGINS.has(normalized)) return true;
+  if (ALLOWED_ORIGINS.has('https://*.vercel.app') && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized)) {
+    return true;
+  }
+  return false;
+}
+
 function isSameOrigin(req: IncomingMessage): boolean {
   const origin = req.headers.origin;
   if (!origin) return true;
+  if (isOriginAllowed(origin)) return true;
   try {
     return new URL(origin).host === req.headers.host;
   } catch {
     return false;
   }
+}
+
+function applyCorsHeaders(req: IncomingMessage, res: ServerResponse): void {
+  const origin = req.headers.origin;
+  if (origin && isOriginAllowed(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Idempotency-Key');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS');
+    res.setHeader('Vary', 'Origin');
+  }
+}
+
+function cookieAttributes(req: IncomingMessage, maxAge: number): string {
+  const origin = req.headers.origin;
+  const crossSite = Boolean(origin && isOriginAllowed(origin) && SECURE_COOKIE);
+  if (crossSite) {
+    return `HttpOnly; SameSite=None; Secure; Path=/; Max-Age=${maxAge}`;
+  }
+  return `HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAge}${SECURE_COOKIE ? '; Secure' : ''}`;
 }
 
 function applySecurityHeaders(res: ServerResponse, pathname: string): void {
@@ -189,9 +225,10 @@ function applySecurityHeaders(res: ServerResponse, pathname: string): void {
   }
 }
 
-function sendJson(res: ServerResponse, pathname: string, status: number, payload: unknown, extraHeaders: Record<string, string | string[]> = {}): void {
+function sendJson(req: IncomingMessage, res: ServerResponse, pathname: string, status: number, payload: unknown, extraHeaders: Record<string, string | string[]> = {}): void {
   const body = Buffer.from(JSON.stringify(payload), 'utf8');
   applySecurityHeaders(res, pathname);
+  applyCorsHeaders(req, res);
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Content-Length': String(body.length),
@@ -309,6 +346,18 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
   const url = new URL(req.url || '/', `http://${req.headers.host || '127.0.0.1'}`);
   const pathname = url.pathname;
 
+  if (pathname === '/healthz' && (method === 'GET' || method === 'HEAD')) {
+    sendJson(req, res, pathname, 200, { ok: true });
+    return;
+  }
+
+  if (method === 'OPTIONS' && pathname.startsWith('/api/')) {
+    applyCorsHeaders(req, res);
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
   if (pathname === '/contact-config.js' && (method === 'GET' || method === 'HEAD')) {
     const script = Buffer.from(`globalThis.HIKE_CONTACT = ${JSON.stringify({ email: ENQUIRY_EMAIL, endpoint: '/api/enquiries' })};\n`, 'utf8');
     applySecurityHeaders(res, pathname);
@@ -319,14 +368,14 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
 
   if (pathname === '/api/admin/unlock' && method === 'POST') {
     if (!isSameOrigin(req)) {
-      sendJson(res, pathname, 403, { error: 'Origin rejected.' });
+      sendJson(req, res, pathname, 403, { error: 'Origin rejected.' });
       return;
     }
     try {
       const body = await readJsonBody(req);
       const source = typeof body.source === 'string' ? body.source.replace(/\/(?:index\.html)?$/, '') : '';
       if (source !== '/insights') {
-        sendJson(res, pathname, 404, { error: 'Not found.' });
+        sendJson(req, res, pathname, 404, { error: 'Not found.' });
         return;
       }
       const now = Date.now();
@@ -335,10 +384,10 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
       }
       const gateToken = randomBytes(32).toString('base64url');
       gateTokens.set(gateToken, now + 8 * 3_600_000);
-      const cookie = `hike_admin_gate=${gateToken}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${SECURE_COOKIE ? '; Secure' : ''}`;
-      sendJson(res, pathname, 200, { url: '/insights-console' }, { 'Set-Cookie': cookie });
+      const cookie = `hike_admin_gate=${gateToken}; ${cookieAttributes(req, 28800)}`;
+      sendJson(req, res, pathname, 200, { url: '/insights-console' }, { 'Set-Cookie': cookie });
     } catch {
-      sendJson(res, pathname, 400, { error: 'Invalid request.' });
+      sendJson(req, res, pathname, 400, { error: 'Invalid request.' });
     }
     return;
   }
@@ -363,72 +412,72 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
   }
 
   if (pathname.startsWith('/api/admin/') && !hasAdminGate(req)) {
-    sendJson(res, pathname, 404, { error: 'Not found.' });
+    sendJson(req, res, pathname, 404, { error: 'Not found.' });
     return;
   }
 
   if (pathname === '/api/admin/enquiries' && method === 'GET') {
     if (!isAuthenticated(req)) {
-      sendJson(res, pathname, 401, { error: 'Sign in required.' });
+      sendJson(req, res, pathname, 401, { error: 'Sign in required.' });
       return;
     }
     try {
       const collection = await getCollection();
       const enquiries = await collection.find({}, { projection: { _id: 0 } }).sort({ createdAt: -1 }).limit(500).toArray();
-      sendJson(res, pathname, 200, {
+      sendJson(req, res, pathname, 200, {
         enquiries,
         emailConfigured: Boolean(RESEND_API_KEY && TEAM_EMAILS.length > 0),
         dbConnected: true
       });
     } catch {
-      sendJson(res, pathname, 503, { error: 'Database unavailable. Check MONGODB_URI.' });
+      sendJson(req, res, pathname, 503, { error: 'Database unavailable. Check MONGODB_URI.' });
     }
     return;
   }
 
   if (pathname.startsWith('/api/admin/enquiries/') && (method === 'PATCH' || method === 'DELETE')) {
     if (!isSameOrigin(req)) {
-      sendJson(res, pathname, 403, { error: 'Origin rejected.' });
+      sendJson(req, res, pathname, 403, { error: 'Origin rejected.' });
       return;
     }
     if (!isAuthenticated(req)) {
-      sendJson(res, pathname, 401, { error: 'Sign in required.' });
+      sendJson(req, res, pathname, 401, { error: 'Sign in required.' });
       return;
     }
     const id = decodeURIComponent(pathname.slice('/api/admin/enquiries/'.length));
     if (!id) {
-      sendJson(res, pathname, 400, { error: 'Missing enquiry ID.' });
+      sendJson(req, res, pathname, 400, { error: 'Missing enquiry ID.' });
       return;
     }
     try {
       const collection = await getCollection();
       if (method === 'DELETE') {
         const result = await collection.deleteOne({ id });
-        sendJson(res, pathname, result.deletedCount ? 200 : 404, result.deletedCount ? { ok: true } : { error: 'Not found.' });
+        sendJson(req, res, pathname, result.deletedCount ? 200 : 404, result.deletedCount ? { ok: true } : { error: 'Not found.' });
         return;
       }
       const body = await readJsonBody(req);
       const status = body.status;
       if (status !== 'new' && status !== 'reviewed' && status !== 'archived') {
-        sendJson(res, pathname, 400, { error: 'Invalid status.' });
+        sendJson(req, res, pathname, 400, { error: 'Invalid status.' });
         return;
       }
       const result = await collection.updateOne({ id }, { $set: { status } });
-      sendJson(res, pathname, result.matchedCount ? 200 : 404, result.matchedCount ? { ok: true } : { error: 'Not found.' });
+      sendJson(req, res, pathname, result.matchedCount ? 200 : 404, result.matchedCount ? { ok: true } : { error: 'Not found.' });
     } catch {
-      sendJson(res, pathname, 500, { error: 'Unable to update enquiry.' });
+      sendJson(req, res, pathname, 500, { error: 'Unable to update enquiry.' });
     }
     return;
   }
 
   if (pathname === '/api/admin/login' && method === 'POST') {
     if (!isSameOrigin(req)) {
-      sendJson(res, pathname, 403, { error: 'Origin rejected.' });
+      sendJson(req, res, pathname, 403, { error: 'Origin rejected.' });
       return;
     }
     const limit = checkRateLimit(req, 'login', 8, 900);
     if (limit.limited) {
-      sendJson(res, pathname, 429, { error: 'Too many login attempts. Try again later.' }, { 'Retry-After': String(limit.retryAfter) });
+      sendJson(req, res, pathname, 429, { error: 'Too many login attempts. Try again later.' }, { 'Retry-After': String(limit.retryAfter) });
       return;
     }
     try {
@@ -436,7 +485,7 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
       const candidate = typeof body.password === 'string' ? body.password : '';
       const candidateDigest = createHash('sha256').update(candidate).digest();
       if (!timingSafeEqual(candidateDigest, ADMIN_DIGEST)) {
-        sendJson(res, pathname, 401, { error: 'Incorrect password.' });
+        sendJson(req, res, pathname, 401, { error: 'Incorrect password.' });
         return;
       }
       const now = Date.now();
@@ -445,35 +494,35 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
       }
       const token = randomBytes(32).toString('base64url');
       sessions.set(token, now + 8 * 3_600_000);
-      const cookie = `hike_admin=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800${SECURE_COOKIE ? '; Secure' : ''}`;
-      sendJson(res, pathname, 200, { ok: true }, { 'Set-Cookie': cookie });
+      const cookie = `hike_admin=${token}; ${cookieAttributes(req, 28800)}`;
+      sendJson(req, res, pathname, 200, { ok: true }, { 'Set-Cookie': cookie });
     } catch {
-      sendJson(res, pathname, 400, { error: 'Invalid request.' });
+      sendJson(req, res, pathname, 400, { error: 'Invalid request.' });
     }
     return;
   }
 
   if (pathname === '/api/admin/logout' && method === 'POST') {
     if (!isSameOrigin(req)) {
-      sendJson(res, pathname, 403, { error: 'Origin rejected.' });
+      sendJson(req, res, pathname, 403, { error: 'Origin rejected.' });
       return;
     }
     const token = parseCookies(req.headers.cookie).hike_admin;
     if (token) sessions.delete(token);
-    sendJson(res, pathname, 200, { ok: true }, { 'Set-Cookie': 'hike_admin=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0' });
+    sendJson(req, res, pathname, 200, { ok: true }, { 'Set-Cookie': `hike_admin=; ${cookieAttributes(req, 0)}` });
     return;
   }
 
   if (pathname === '/api/enquiries' && method === 'POST') {
     if (!isSameOrigin(req)) {
-      sendJson(res, pathname, 403, { error: 'Origin rejected.' });
+      sendJson(req, res, pathname, 403, { error: 'Origin rejected.' });
       return;
     }
     let body: Record<string, unknown>;
     try {
       body = await readJsonBody(req);
     } catch {
-      sendJson(res, pathname, 400, { error: 'Invalid request.' });
+      sendJson(req, res, pathname, 400, { error: 'Invalid request.' });
       return;
     }
 
@@ -482,7 +531,7 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
     for (const [field, maxLen] of Object.entries(limits)) {
       const val = body[field];
       if (typeof val !== 'string' || !val.trim() || val.trim().length > maxLen) {
-        sendJson(res, pathname, 400, { error: 'Please complete all fields.' });
+        sendJson(req, res, pathname, 400, { error: 'Please complete all fields.' });
         return;
       }
       data[field] = val.trim();
@@ -490,19 +539,19 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
     const phoneRaw = body.phone;
     const phone = typeof phoneRaw === 'string' ? phoneRaw.trim() : '';
     if (phone.length > 30) {
-      sendJson(res, pathname, 400, { error: 'Phone number is too long.' });
+      sendJson(req, res, pathname, 400, { error: 'Phone number is too long.' });
       return;
     }
 
     const emailParts = data.email.split('@');
     if (emailParts.length !== 2 || !emailParts[0] || !emailParts[1]?.includes('.') || /\s/.test(data.email) || !SERVICES.has(data.service)) {
-      sendJson(res, pathname, 400, { error: 'Invalid email or service.' });
+      sendJson(req, res, pathname, 400, { error: 'Invalid email or service.' });
       return;
     }
 
     const submissionId = typeof req.headers['idempotency-key'] === 'string' ? req.headers['idempotency-key'].trim() : '';
     if (submissionId.length < 16 || submissionId.length > 80 || !/^[a-zA-Z0-9-]+$/.test(submissionId)) {
-      sendJson(res, pathname, 400, { error: 'Invalid submission ID.' });
+      sendJson(req, res, pathname, 400, { error: 'Invalid submission ID.' });
       return;
     }
 
@@ -510,7 +559,7 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
     try {
       collection = await getCollection();
     } catch {
-      sendJson(res, pathname, 503, { error: 'Service temporarily unavailable. Please try again shortly.' });
+      sendJson(req, res, pathname, 503, { error: 'Service temporarily unavailable. Please try again shortly.' });
       return;
     }
 
@@ -518,10 +567,10 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
     if (existing) {
       const samePayload = (Object.keys(limits) as (keyof typeof limits)[]).every((k) => existing[k as keyof EnquiryDocument] === data[k]);
       if (!samePayload) {
-        sendJson(res, pathname, 409, { error: 'Submission ID already used.' });
+        sendJson(req, res, pathname, 409, { error: 'Submission ID already used.' });
         return;
       }
-      sendJson(res, pathname, 200, { received: true, emailConfigured: Boolean(RESEND_API_KEY && TEAM_EMAILS.length > 0) });
+      sendJson(req, res, pathname, 200, { received: true, emailConfigured: Boolean(RESEND_API_KEY && TEAM_EMAILS.length > 0) });
       return;
     }
 
@@ -560,20 +609,20 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
 
     try {
       await collection.insertOne(doc);
-      sendJson(res, pathname, 201, { received: true, emailConfigured: Boolean(RESEND_API_KEY && TEAM_EMAILS.length > 0) });
+      sendJson(req, res, pathname, 201, { received: true, emailConfigured: Boolean(RESEND_API_KEY && TEAM_EMAILS.length > 0) });
     } catch {
-      sendJson(res, pathname, 500, { error: 'Could not save your enquiry. Please try again.' });
+      sendJson(req, res, pathname, 500, { error: 'Could not save your enquiry. Please try again.' });
     }
     return;
   }
 
   if (pathname.startsWith('/api/')) {
-    sendJson(res, pathname, 404, { error: 'Not found.' });
+    sendJson(req, res, pathname, 404, { error: 'Not found.' });
     return;
   }
 
   if (method !== 'GET' && method !== 'HEAD') {
-    sendJson(res, pathname, 405, { error: 'Method not allowed.' });
+    sendJson(req, res, pathname, 405, { error: 'Method not allowed.' });
     return;
   }
 

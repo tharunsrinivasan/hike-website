@@ -244,14 +244,17 @@ if (footerCopyText && location.pathname.replace(/\/(?:index\.html)?$/, '') === '
     }
     clicks = 0;
     try {
-      const response = await fetch('/api/admin/unlock', {
+      const endpoint = window.HIKE_CONTACT?.endpoint || '';
+      const apiOrigin = endpoint && /^https?:\/\//i.test(endpoint) ? new URL(endpoint).origin : '';
+      const response = await fetch(`${apiOrigin}/api/admin/unlock`, {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ source: location.pathname })
       });
       if (!response.ok) return;
       const data = await response.json();
-      if (data?.url) location.assign(data.url);
+      if (data?.url) location.assign(`${apiOrigin}${data.url}`);
     } catch {
       // Ignore if backend is not running.
     }

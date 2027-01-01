@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: hike-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install && node build.ts
+    startCommand: node server.ts
+    healthCheckPath: /healthz
+    envVars:
+      - key: HIKE_HTTPS
+        value: "true"
+      - key: HIKE_ALLOWED_ORIGINS
+        value: https://hike.company,https://www.hike.company
+      - key: HIKE_ENQUIRY_EMAIL
+        value: tharunsrinivasan.hike@gmail.com
+      - key: HIKE_TEAM_EMAILS
+        value: tharunsrinivasan.hike@gmail.com
+      - key: HIKE_RESEND_FROM
+        value: HIKE Website <onboarding@resend.dev>
+      - key: HIKE_MONGODB_DB
+        value: hike
+      - key: MONGODB_URI
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: HIKE_ADMIN_PASSWORD
+        sync: false
+      - key: HIKE_SESSION_SECRET
+        generateValue: true
