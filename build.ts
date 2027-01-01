@@ -36,7 +36,7 @@ if (existing && (!existing.isDirectory() || existing.isSymbolicLink() || dirname
 const staging = await mkdtemp(join(root, '.dist-stage-'));
 try {
   await mkdir(join(staging, 'assets'));
-  const files = ['index.html', '404.html', 'admin.html', 'admin.js', 'site.js', 'experience.js', 'intro.js',
+  const files = ['index.html', '404.html', 'admin.js', 'site.js', 'experience.js', 'intro.js',
     'motion.js', 'theme.js', 'assets/mark.svg', 'assets/apple-touch-icon.png', 'assets/hike-logo-preloader.svg',
     'assets/ridgeline-640.webp', 'assets/ridgeline-1024.webp', 'assets/ridgeline-1536.webp',
     'assets/work-vitsion.webp'];
@@ -54,7 +54,7 @@ try {
   await writeFile(join(staging, 'index.html'), homeHtml);
 
   const detailPattern = /\s*<link rel="stylesheet" href="(\.\.\/|\/)site\.css">\s*<link rel="stylesheet" href="\1agency\.css">\s*<link rel="stylesheet" href="\1theme\.css">/;
-  for (const file of ['404.html', 'admin.html']) {
+  for (const file of ['404.html']) {
     const pagePath = join(staging, file);
     const html = (await readFile(pagePath, 'utf8')).replace(detailPattern, '\n  <link rel="stylesheet" href="$1detail.css">');
     await writeFile(pagePath, html);

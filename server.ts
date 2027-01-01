@@ -351,7 +351,11 @@ async function handleRequest(req: IncomingMessage, res: ServerResponse): Promise
       res.end(method === 'HEAD' ? undefined : notFoundBody);
       return;
     }
-    const adminBody = await readFile(join(DIST, 'admin.html'));
+    const rawAdmin = await readFile(join(ROOT, 'admin.html'), 'utf8');
+    const adminBody = Buffer.from(rawAdmin.replace(
+      /\s*<link rel="stylesheet" href="\/site\.css">\s*<link rel="stylesheet" href="\/agency\.css">\s*<link rel="stylesheet" href="\/theme\.css">/,
+      '\n  <link rel="stylesheet" href="/detail.css">'
+    ), 'utf8');
     applySecurityHeaders(res, pathname);
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': String(adminBody.length) });
     res.end(method === 'HEAD' ? undefined : adminBody);
