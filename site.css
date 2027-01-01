@@ -85,8 +85,8 @@ section[id] { scroll-margin-top: 96px; }
 }
 .section { padding-block: clamp(64px, 9vw, 137px); }
 .section-heading { margin-bottom: 34px; }
-.section-heading :is(h1, h2) { margin-block: 14px 0; font-size: clamp(2.65rem, 6.4vw, 6.5rem); line-height: 1.02; letter-spacing: -.03em; }
-.section-heading :is(h1, h2) span { color: var(--orange); }
+.section-heading :is(h1, h2) { margin-block: 14px 0; font-size: clamp(2.65rem, 6.4vw, 6.5rem); line-height: 1.04; letter-spacing: -.015em; }
+.section-heading :is(h1, h2) span { color: var(--orange); display: inline-block; margin-inline-start: .06em; }
 .section-heading > p:not(.eyebrow) { max-width: 38ch; margin-top: 24px; color: var(--muted); font-size: 1.125rem; line-height: 1.55; }
 .work-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
 .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 42px); }
