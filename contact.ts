@@ -49,7 +49,7 @@ export async function writeContactPage(outputDirectory: string): Promise<void> {
     <nav class="footer-nav" aria-label="Footer navigation"><a href="/about/">About</a><a href="/services/">Services</a><a href="/approach/">Approach</a><a href="/work/">Work</a><a href="/industries/">Industries</a><a href="/insights/">Insights</a><a href="/contact/" aria-current="page">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav>
     <a class="social-link" href="${instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Follow HIKE on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="instagram-dot" cx="17.5" cy="6.5" r=".8"></circle></svg>Instagram <span aria-hidden="true">↗</span></a>
     <a class="text-link" href="#top">Back to top</a>
-  </div></footer>
+  </div><div class="shell footer-copy"><p>© 2027 HIKE. All rights reserved.</p></div></footer>
 </body>
 </html>`;
   const directory = join(outputDirectory, 'contact');

@@ -576,6 +576,13 @@ dialog.story-wide { width: min(880px, calc(100% - 28px)); }
   .contact-step-actions { flex-wrap: wrap; }
   .contact-step-actions .button { min-width: 0; }
 }
+.admin-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 24px; }
+.admin-toolbar .actions { margin-top: 0; }
+.admin-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-filters [aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.admin-badge { margin-top: 10px; color: var(--orange); }
+.admin-card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.footer-copy { border-top: 1px solid var(--line); padding-block: 16px 24px; color: var(--muted); font-size: .875rem; }
 @media (prefers-reduced-motion: reduce) {
   .summit.in-view > img, dialog[open], dialog[open]::backdrop,
   .media-pending::before, .intro-landing.intro-playing .hero :is(.hero-display b, h1 b, .hero-image, .hero-mark img, .hero-message) { animation: none; }

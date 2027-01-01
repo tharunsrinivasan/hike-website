@@ -14,14 +14,27 @@
 </head>
 <body>
   <main class="shell section">
-    <div class="section-heading"><p class="eyebrow">HIKE / Admin</p><h1>Project enquiries</h1></div>
+    <div class="section-heading">
+      <p class="eyebrow"><span class="dash"></span> HIKE / Admin</p>
+      <h1>Project enquiries</h1>
+    </div>
     <form id="login" class="admin-login">
       <label>Admin password <input type="password" name="password" autocomplete="current-password" required></label>
       <button class="button button-dark" type="submit">Sign in</button>
     </form>
     <p id="admin-status" role="status"></p>
     <div id="inbox" hidden>
-      <div class="actions"><button class="button button-outline" id="refresh" type="button">Refresh inbox</button><button class="button button-outline" id="logout" type="button">Sign out</button></div>
+      <div class="admin-toolbar">
+        <div class="actions">
+          <button class="button button-outline" id="refresh" type="button">Refresh inbox</button>
+          <button class="button button-outline" id="logout" type="button">Sign out</button>
+        </div>
+        <div class="admin-filters" role="group" aria-label="Filter enquiries by status">
+          <button class="button button-outline" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="button button-outline" type="button" data-filter="new" aria-pressed="false">New</button>
+          <button class="button button-outline" type="button" data-filter="reviewed" aria-pressed="false">Reviewed</button>
+        </div>
+      </div>
       <div id="enquiries"></div>
     </div>
   </main>

@@ -7,6 +7,7 @@
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
+  X-Robots-Tag: noindex
 
 /assets/*
   Cache-Control: public, max-age=86400

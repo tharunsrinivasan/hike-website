@@ -44,7 +44,7 @@ For another static server, upload the contents of `dist/` to the document root. 
 2. At your DNS provider, add the exact records or nameservers shown by the host. Configure the alternate hostname to redirect to your canonical address.
 3. Wait for domain verification and certificate provisioning. Confirm both HTTP and the alternate hostname redirect to the correct HTTPS address. Verify the certificate and response headers on the canonical hostname. [Netlify domains](https://docs.netlify.com/manage/domains/configure-domains/bring-a-domain-to-netlify/) · [Cloudflare Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Vercel custom domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain)
 4. Confirm `HIKE_SITE_ORIGIN` is the canonical HTTPS origin and `HIKE_INDEXABLE=true` for production. Check that `/robots.txt` references `/sitemap.xml`, sitemap URLs match canonical links, and production responses do not send the preview `X-Robots-Tag`. Submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools after verifying domain ownership.
-5. Open the homepage, a nested service page and a missing path on the real domain. Refresh the nested page, test an enquiry, and verify expected security headers and the 404 status.
+a5. Open the homepage, a nested service page and a missing path on the real domain. Refresh the nested page, test an enquiry, and verify expected security headers and the 404 status.
 
 ## Enquiries and direct delivery
 

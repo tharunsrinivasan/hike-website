@@ -1,0 +1,13 @@
+{
+  "name": "hike-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.ts",
+    "start": "node server.ts"
+  },
+  "dependencies": {
+    "mongodb": "^6.15.0"
+  }
+}

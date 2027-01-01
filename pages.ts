@@ -70,7 +70,7 @@ function layout({ title, pageTitle, label, intro, body, service, active = '', pa
     <div class="shell detail-content">${body}</div>
     <div class="detail-cta"><div class="shell"><p>Every Step Forward Matters.</p><a class="button button-dark" href="${contactHref(service)}">Start your project</a></div></div>
   </main>
-  <footer class="footer"><div class="shell footer-inner">${logo}<nav class="footer-nav" aria-label="Footer navigation">${linksHtml()}<a href="${contactHref()}">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav><a class="social-link" href="${instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Follow HIKE on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="instagram-dot" cx="17.5" cy="6.5" r=".8"></circle></svg>Instagram <span aria-hidden="true">↗</span></a><a class="text-link" href="#top">Back to top</a></div></footer>
+  <footer class="footer"><div class="shell footer-inner">${logo}<nav class="footer-nav" aria-label="Footer navigation">${linksHtml()}<a href="${contactHref()}">Contact</a><a href="/privacy-policy/">Privacy Policy</a></nav><a class="social-link" href="${instagramUrl}" target="_blank" rel="noopener noreferrer" aria-label="Follow HIKE on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle class="instagram-dot" cx="17.5" cy="6.5" r=".8"></circle></svg>Instagram <span aria-hidden="true">↗</span></a><a class="text-link" href="#top">Back to top</a></div><div class="shell footer-copy"><p>© 2027 HIKE. All rights reserved.</p></div></footer>
 </body>
 </html>`;
 }
